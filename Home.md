@@ -13,7 +13,7 @@ Welcome to the Auxio wiki.
 - [Weblate]()
 - [On Feature Requests and Additions]()
 
-### Technical Information:
+### Technical Information
 
 - [Privacy]()
 - [Licensing]()
