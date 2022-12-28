@@ -1,0 +1,40 @@
+One of the reasons I built Auxio was out of frustration with other FOSS android music players, which had too many features, frustrating UI/UX flaws, or both. Thus, I ([OxygenCobalt](https://github.com/OxygenCobalt)) am incredibly apprehensive towards certain functionality that I consider to be far too detrimental to the app experience to be implemented.
+
+The following is a list of some of the most commonly requested features that will not be implemented. A full list can be found [here](https://github.com/OxygenCobalt/Auxio/issues?q=label%3Awontadd-technical%2Cwontadd-out-of-scope+).
+
+#### Lyrics
+
+Lyrics, while a popular feature, will never be implemented for the following reasons:
+1. LRC files cannot be read from files due to "Scoped Storage" security restrictions put in place after Android 10. Thus, I would be forced to implement alternative lyrics sources, such as:
+    - Deriving it from the file metadata itself, such as through the `SYLT` ID3v2 frame and some made up Vorbis Comment specification. This is extremely clunky and will not work for most libraries.
+    - Fetching it from an external source. This violates the "No Internet Connectivity" promise I have made regarding this app.
+2. Implementing lyrics in the user interface is extremely difficult. Not only does it have to be crammed into an (already quite full) "Now Playing" user interface, it also must remain synchronized with playback, be easily accessible, and not overload the app's performance to the point of unusability.
+3. Most of my music is instrumental, so lyrics make no sense. If I am curious about lyrics, I can simply research them and then memorize them through enough listens.
+
+#### Tag Editor
+
+Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. I would personally recommend [Beets](https://beets.io/), [kid3](https://kid3.kde.org/), [Picard](https://picard.musicbrainz.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/)
+
+#### Last.fm scrobbling (or any remote metadata support)
+
+Not only do I not get any use from scrobbling, last.fm is a non-free network service that I do not want this app to connect to in the first place. In general, I will not implement any connectivity features unless Auxio becomes a music streaming client, which is unlikely as it stands.
+
+#### Folder View / Path name options
+
+Similarly to the Tag Editor, this is not implemented due to the needs of a folder-based music player and tag-based music player largely being opposed to each other. Auxio has always been built as a tag-based music player with a very strict metadata support in order to create a good user experience. Meanwhile, folder-based music players are far more liberal with how music is organized, with far more edge cases and a much different user interface. If I were to support both of these models, it would simply result in an inadequate experience for both.
+
+#### "For You" page
+
+Algorithmic recommendations can be neat, but I am also not a tech company with a whole team of AI researchers. Most "For You" pages implemented in FOSS music players simply fake the recommendations through a random number generator. This is absolutely absurd and nothing but a useless screen you skip past to get to the music library you actually want.
+
+#### Built-in equalizer
+
+Again, the needs of an Equalizer and the needs of Auxio are too different to combine into a single app without both becoming in-adequate. In Auxio does have support for external equalizer support, such as through the (highly recommended) [Wavelet](https://github.com/Pittvandewitt/Wavelet).
+
+#### Playback speed
+
+I don't get use from listing to music faster or slower.
+
+#### Last Added and Play Counts
+
+I don't get use from seeing previously added items (I usually know what I've just added), nor do I care for play counts.
