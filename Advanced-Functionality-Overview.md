@@ -49,7 +49,7 @@ Another aspect to note is that certain groups of multi-value tags are assumed to
 
 A full table of multi-value support can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Supported-Metadata). 
 
-## Advanced Dates
+## Dates
 
 Auxio has direct support for date information more specific than a plain year value. These can be split into three categories:
 - **Basic Dates**: Dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision in other frames.
