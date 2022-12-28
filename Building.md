@@ -14,7 +14,7 @@ On Windows, pre-build script is not supported, so it must be done manually. This
 1. Download the R21 Android NDK from [here](https://github.com/android/ndk/wiki/Unsupported-Downloads#r21e) this is the latest NDK supported by the FLAC extension. 
 2. Clone the [Auxio](https://github.com/OxygenCobalt/Auxio) repository. This tutorial assumes that the `master` branch is used.
 3. Clone [Auxio's Fork of ExoPlayer](https://github.com/OxygenCobalt/ExoPlayer) to a suitable location. `cd` into the cloned repository.
-4. Run `git checkout auxio` in order to build the patched version of ExoPlayer used in the app. If this is not done, features like multi-value D3v2 tags will not be supported.
+4. Run `git checkout auxio` in order to switch to the patched version of ExoPlayer used in the app. If this is not done, features like multi-value D3v2 tags will not be supported.
 6. Run `cd extensions/flac/src/main/jni` to enter the FLAC extension build folder. Auxio requires this extension in order to support FLAC files below Android 8.1. 
 7. Run `curl https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.3.2.tar.xz" | tar xJ && mv "flac-1.3.2" flac` to clone LibFLAC into the build folder.
 8. Run `PATH_TO_YOUR_NDK/ndk-build APP_ABI=all -j4` to build the FLAC extension's native code.
