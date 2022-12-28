@@ -26,7 +26,7 @@ Metadata extraction on Android can be extremely slow, primarily due to the in-ef
 
 #### New music is not detected
 
-Due to battery concerns, Auxio does not watch the music library for changes by default. To enable this, turn on "Automatic reloading" in settings, or select "Refresh music" in settings whenever you change your music library. If this does not solve the problem, it is likely that your device is not updating the media database correctly. There is no reliable for this, but uploading music using a USB connection and/or rebooting the device may work.
+Due to battery concerns, Auxio does not watch the music library for changes by default. To enable this, turn on "Automatic reloading" in settings, or select "Refresh music" in settings whenever you change your music library. If this does not solve the problem, it is likely that your device is not updating the media database correctly. There is no reliable fix for this, but uploading music using a USB connection and/or rebooting the device may work.
 
 #### Several "Artist & Collaborator" artists instead of one "Artist" entry
 
