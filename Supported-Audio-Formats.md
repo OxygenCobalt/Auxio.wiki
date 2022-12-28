@@ -13,4 +13,4 @@ This page provides the current state of audio format support in Auxio.
 | Opus | In OGG | In `r128_*_gain` vorbis comments | Requires `ogg` file extension to be recognized below Android 10 ([More](https://github.com/OxygenCobalt/Auxio/issues/259)) |
 | Vorbis | In OGG | In `r128_*_gain` vorbis comments | |
 | WAV | Yes | In ID3v2 `TXXX` frames with a `replaygain_*_gain` description | |
-| WMA | No | No | |
+| ASF / WMA | No | No | |
