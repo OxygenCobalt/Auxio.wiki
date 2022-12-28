@@ -1,0 +1,1 @@
+The architecture document is currently under construction due to a large amount of architectural changes occurring in 3.0.0 that more or less obsoleted the prior document.
