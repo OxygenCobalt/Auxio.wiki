@@ -3,14 +3,22 @@ This page provides the current state of audio format support in Auxio.
 | Format | Playable | ReplayGain | Notes |
 |--------|---------- |--------------------|-------|
 | AIFF | No | No | |
-| AAC | In MP4/M4A/MKA | In container format | Seeking is approximate ([More](https://exoplayer.dev/supported-formats.html)) |
+| AAC | In MP4/MKA | In MP4/MKA | Seeking is approximate ([More](https://exoplayer.dev/supported-formats.html)) |
 | APE | No | No | |
-| FLAC | Standalone *or* in OGG | In `r128_*_gain` vorbis comments *or* in ID3v2 `TXXX` frames with a `replaygain_*_gain` description | Uses LibFLAC below Android 8.1 ([More](https://github.com/google/ExoPlayer/tree/release-v2/extensions/flac)) |
+| FLAC | In OGG or standalone | `R128_*_GAIN` or `TXXX:replaygain_*_gain` | Uses LibFLAC below Android 8.1 ([More](https://github.com/google/ExoPlayer/tree/release-v2/extensions/flac)) |
 | MKA | Containing supported formats | ? | |
 | MP1 / MP2 | ? | ? | No Testing Done |
-| MP3 | Yes | In ID3v2 `TXXX` frames with a `replaygain_*_gain` description | Seeking may be approximate ([More](https://exoplayer.dev/supported-formats.html)) |
-| MP4/M4A | Containing supported formats | `----` atom with a `replaygain_*_gain` description | See AAC |
-| Opus | In OGG | In `r128_*_gain` vorbis comments | Requires `ogg` file extension to be recognized below Android 10 ([More](https://github.com/OxygenCobalt/Auxio/issues/259)) |
-| Vorbis | In OGG | In `r128_*_gain` vorbis comments | |
-| WAV | Yes | In ID3v2 `TXXX` frames with a `replaygain_*_gain` description | |
+| MP3 | Yes |`TXXX:replaygain_*_gain` | Seeking may be approximate ([More](https://exoplayer.dev/supported-formats.html)) |
+| MP4/M4A | Containing supported formats | `----:REPLAYGAIN_*_GAIN` | See AAC |
+| Opus | In OGG | `R128_*_GAIN`  | Requires `ogg` file extension to be recognized below Android 10 ([More](https://github.com/OxygenCobalt/Auxio/issues/259)) |
+| Vorbis | In OGG | `R128_*_GAIN` | |
+| WAV | Yes | `TXXX:replaygain_*_gain` | |
 | ASF / WMA | No | No | |
+
+## Key
+- `TXXX:desc` - ID3v2 `TXXX` frame with specified description
+- `----:desc` - MP4 `----` atom with specified description
+- `replaygain_*_gain` - ReplayGain tags formatted as `(+/-) (Decibel Adjustment) dB`.
+- `r128_*_gain` - ReplayGain tags formatted as `(+/-) (Decibel Adjustment x 256) dB`.
+- **In Container** - Supported only in container format (Like MP4, OGG, or MKA)
+- **No** - No support 
