@@ -2,7 +2,7 @@
 
 Auxio is Free Software: You can use, study share and improve it at your will. Specifically you can redistribute and/or modify it under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl.html) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
-As per compliance with other licenses, the following source libraries are used by Auxio:
+## Source libraries
 
 | Library Name                                        | Author(s)                                    | Purpose         | License    |
 |-----------------------------------------------------|----------------------------------------------|-----------------|------------|
@@ -13,4 +13,11 @@ As per compliance with other licenses, the following source libraries are used b
 | [ktfmt](https://github.com/facebookincubator/ktfmt) | [Meta](https://github.com/facebookincubator) | Formatting      | Apache-2.0 |
 | [LeakCanary](https://github.com/square/leakcanary)  | [Square](https://github.com/coil-kt)         | App Development | Apache-2.0 |
 
-In addition, credit is given to [Material Files](https://github.com/zhanghai/MaterialFiles) (GPLv3), [Music Player GO](https://github.com/enricocid/Music-Player-GO) (GPLv3), [Vanilla Music](https://github.com/vanilla-music/vanilla) (GPLv3), and [Vinyl Music Player](https://github.com/AdrienPoupa/VinylMusicPlayer) (GPLv3) for useful code snippets integrated into this app.
+## Code sources
+
+| Library Name                                                | Author(s)                                | License    |
+|-----------------------------------------------------------------------|------------------------------------------|------------|
+| [Material Files](https://github.com/zhanghai/MaterialFiles)           | [Hai Zhang](https://github.com/zhanghai) | GPLv3 |
+| [Music Player GO](https://github.com/enricocid/Music-Player-GO)       | [Enrico D'Ortenzio](https://github.com/enricocid)  | GPLv3 |
+| [Vanilla Music](https://github.com/vanilla-music/vanilla)             | [Vanilla Music](https://github.com/vanilla-music/vanilla) | GPLv3 |
+| [Vinyl Music Player](https://github.com/AdrienPoupa/VinylMusicPlayer) | [Adrien Poupa](https://github.com/AdrienPoupa), [Karim Abou Zeid](https://github.com/kabouzeid) | GPLv3 |
