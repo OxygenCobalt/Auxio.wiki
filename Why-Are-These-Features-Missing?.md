@@ -21,7 +21,7 @@ Not only do I not get any use from scrobbling, last.fm is a non-free network ser
 
 #### Folder View / Path name options
 
-Similarly to the Tag Editor, this is not implemented due to the needs of a folder-based music player and tag-based music player largely being opposed to each other. Auxio has always been built as a tag-based music player with a very strict metadata support in order to create a good user experience. Meanwhile, folder-based music players are far more liberal with how music is organized, with far more edge cases and a much different user interface. If I were to support both of these models, it would simply result in an inadequate experience for both.
+Similarly to the Tag Editor, this is not implemented due to the needs of a folder-based music player and tag-based music player largely being opposed to each other. Auxio has always been built as a tag-based music player with a very strict metadata support in order to create a good user experience. Meanwhile, folder-based music players are far more liberal with how music is organized, with an increased amount of edge cases to handle and a much different user interface. If I were to support both of these models, it would simply result in an inadequate experience for both.
 
 #### "For You" page
 
