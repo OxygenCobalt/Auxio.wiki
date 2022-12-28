@@ -4,11 +4,11 @@ This page serves as a way to troubleshoot common issues with Auxio. If your issu
 
 #### Playback seems distorted on high-bitrate files
 
-ExoPlayer does more audio processing than other media frameworks, which can result in the player being bogged down files that have a bit-rate of 4 mB or higher. There is no fix for this other than reducing the bitrate of the file for now.
+ExoPlayer does more audio processing than other media frameworks, which can result in the player being bogged down files that have a bit-rate of 5MB+. There is no fix for this other than reducing the bitrate of the file for now. Progress on partially alleviating the issue can be followed [here](https://github.com/OxygenCobalt/Auxio/issues/174).
 
 #### HD audio sounds lower-quality
 
-ExoPlayer downsamples all audio streams to 16-bit PCM by default, including higher-quality 32-bit streams. This is possible to disable, but at the cost of ReplayGain support. Work is currently being done on improving HD audio support within ExoPlayer.
+ExoPlayer downsamples all audio streams to 16-bit PCM by default, including higher-quality 32-bit streams. This is possible to disable, but at the cost of ReplayGain support. Work is currently being done on improving HD audio support within ExoPlayer. Progress on alleviating the issue can be followed [here](https://github.com/OxygenCobalt/Auxio/issues/174).
 
 #### ReplayGain adjustments are not applied from supported tags
 
