@@ -1,7 +1,7 @@
 This page provides a table of the state of audio format support in Auxio with the following fields:
 - **Format**: The file extension of the format.
-- **Playable**: Whether this file can be played.
-- **ReplayGain**: Whether this file has ReplayGain adjustment support.
+- **Playable**: Whether this file format can be played.
+- **ReplayGain**: Whether this file format has support for ReplayGain adjustments.
 - **Notes**: Additional information.
 
 | Format | Playable | ReplayGain | Notes |
