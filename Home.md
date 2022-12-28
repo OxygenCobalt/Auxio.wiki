@@ -13,7 +13,7 @@ Welcome to the Auxio wiki.
 
 ### Technical Information
 
-- [Building]()
+- [Building](https://github.com/OxygenCobalt/Auxio/wiki/Building)
 - [Privacy]()
 - [Licensing]()
-- [Architecture Information]()
+- [Architecture]()
