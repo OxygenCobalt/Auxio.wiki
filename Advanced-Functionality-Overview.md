@@ -1,6 +1,4 @@
-This page goes into detail about Auxio's more advanced metadata functionality.
-
-!!! UNDER CONSTRUCTION !!!
+This page goes into detail about Auxio's more advanced functionality, especially regarding metadata.
 
 ## Grouping Music
 
@@ -47,15 +45,47 @@ Auxio has direct support for tags with multiple values in certain contexts, such
 
 **Separator-based** multi-value tags delimit several values with a special character like "&" or ",". Auxio does not parse these by default, as it risks mangling certain names, such as "Black Country, New Road" becoming two artists named "Black Country" and "New Road". To enable them, select the "Multi-value separators" option in the settings menu and then select the characters you desire to be parsed. Undesired separator characters can also be escaped with a blackslash (ex. `\+`) in order to prevent some tags from being mis-interpreted as having multiple values. 
 
-Another aspect to note is that certain groups of multi-value tags are assumed to be ordered in the same way, such as the **artist**, **sort artist**, and **MusicBrainz artist ID** tags. Failure to do so may result in unexpected behavior.
+Another aspect to note is that certain groups of multi-value tags are assumed to be ordered in the same way, such as the **artist**, **sort artist**, and **MusicBrainz Artist ID** tags. Failure to do so may result in unexpected behavior.
 
 A full table of multi-value support can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Supported-Metadata). 
 
 ## Advanced Dates
 
-## Identifying Music: UIDs and MusicBrainz IDs
+Auxio has direct support for date information more specific than a plain year value. These can be split into three categories:
+- **Basic Dates**: Dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision in other frames.
+- **Timestamp Dates**: Dates that contain a precise timestamp instead of just a year value. Auxio uses the ID3v2 subset of ISO-8601 for these tags. These timestamps are usually formatted as `yyyy-mm-dd hh-mm-ss`, with variable precision being allowed (for example, `yyyy-mm`).
+- **Original Dates**: Dates that signify when the original work was created in the context of a remix cover. These are always preferred over other types of dates, as they tend to provide more accurate information.
 
-## Release Types and Sort Tags
+When Auxio is able to use a more precise date, the UI will sort accordingly. This allows Albums released in the same year to be properly differentiated when sorting. Additional, Auxio will also display a month value with more precise dates instead of just a year (ex. Jan 2020).
+
+## MusicBrainz IDs
+
+A common issue with large music libraries is an inability to separate different items that have the same time. [MusicBrainz Identifiers](https://musicbrainz.org/doc/MusicBrainz_Identifier) are used by Auxio in order to accomplish this task. For example, one can set different MusicBrainz Artist IDs for two artists with the same name in order to have the artists grouped as separate entries.
+
+Another beneift of MBIDs is that it increases the reliability of song information persisted by the app. Normally, Auxio attempts to make it's own identifier for items based on it's metadata, which will become invalid as soon as the metadata changes. This can cause Auxio to "forget" songs, making them disappear from important user data like playlists. If a MusicBrainz ID is provided instead, Auxio will use that as the identifier for an item instead, allowing for much more stable persistence.
+
+## Sort Tags
+
+In addition to other tag information, Auxio also has support for Sort Name tags. These tags can be used to provide a name to the app that should not be displayed, but still used in sorting. For example, "The Smile" would have a sort name of "Smile", as it's convention to not sort by articles like "The". If this is not provided, Auxio attempts to automatically create a sort name by cutting out words like "The" or "A" from the name. This will not occur for sort name tags, making it helpful for information in other languages who might start with words like "The" in a completely different context.
+
+## Release Types
+
+While Auxio still considers any grouping of songs with the same album name an "Album", it has support for a special "Release Type" field that denotes what kind of release a given album actually is, such as an EP or Single. This is useful for being able to differentiate different types of albums.
+
+The way a Release Type field should be formatted is somewhat complicated and specified in further detail [here](https://musicbrainz.org/doc/Release_Group/Type), but it consists of a list of multiple keyword values representing a "primary" and "secondary" type. Here is a list of common release type identifiers:
+- `album` - Album
+- `ep` - EP
+- `single` - Single
+- `album, compilation` - Compilation
+- `album, mixtape/street` - Mixtape
+- `album, soundtrack` - Soundtrack
+- `album, dj-mix` -> Mix
+- `album, live` - Live album
+- `single, remix` - Remix single
 
 ## Search
 
+Auxio's search functionality is designed to be somewhat "fuzzier" than other implementations, matching multiple types of information with the given query. Currently, the information Auxio checks is as follows:
+- The *normalized* name of an item. This changes any international characters into a latinized counterpart. This allows one to search for an item without having to specifically type in a particular character (ex. "Sigur Ros" matching with "Sigur Rós")
+- The sort name of an item. This information may be latinized, giving it a similar purpose to the normalized name, albeit more powerful since information in different scripts (ex. Japanese) can now be matched to a latinized query.
+- The file name of an item. This is an exception carved out for libraries that are not very well-tagged and are still primarily based around file names. 
