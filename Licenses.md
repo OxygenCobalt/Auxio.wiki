@@ -4,7 +4,6 @@ Auxio is Free Software: You can use, study share and improve it at your will. Sp
 
 As per compliance with other licenses, the following source libraries are used by Auxio:
 
-
 | Library Name                                        | Author(s)                                    | Purpose         | License    |
 |-----------------------------------------------------|----------------------------------------------|-----------------|------------|
 | [androidx](https://github.com/androidx/androidx)    | [Google](https://github.com/google)          | App Development | Apache-2.0 |
@@ -14,4 +13,4 @@ As per compliance with other licenses, the following source libraries are used b
 | [ktfmt](https://github.com/facebookincubator/ktfmt) | [Meta](https://github.com/facebookincubator) | Formatting      | Apache-2.0 |
 | [LeakCanary](https://github.com/square/leakcanary)  | [Square](https://github.com/coil-kt)         | App Development | Apache-2.0 |
 
-In addition, credit must be given to [Material Files](https://github.com/zhanghai/MaterialFiles) (GPLv3), [Music Player GO](https://github.com/enricocid/Music-Player-GO) (GPLv3), [Vanilla Music](https://github.com/vanilla-music/vanilla) (GPLv3), and [Vinyl Music Player](https://github.com/AdrienPoupa/VinylMusicPlayer) (GPLv3) for useful code snippets integrated into this app.
+In addition, credit is given to [Material Files](https://github.com/zhanghai/MaterialFiles) (GPLv3), [Music Player GO](https://github.com/enricocid/Music-Player-GO) (GPLv3), [Vanilla Music](https://github.com/vanilla-music/vanilla) (GPLv3), and [Vinyl Music Player](https://github.com/AdrienPoupa/VinylMusicPlayer) (GPLv3) for useful code snippets integrated into this app.
