@@ -1,0 +1,33 @@
+This page serves as a way to troubleshoot common issues with Auxio. If your issue does not fit into a category, please file an [issue](https://github.com/OxygenCobalt/Auxio/issues).
+
+## Audio problems
+
+#### Playback seems distorted on high-bitrate files
+
+ExoPlayer does more audio processing than other media frameworks, which can result in the player being bogged down files that have a bit-rate of 4 mB or higher. There is no fix for this other than reducing the bitrate of the file for now.
+
+#### HD audio sounds lower-quality
+
+ExoPlayer downsamples all audio streams to 16-bit PCM by default, including higher-quality 32-bit streams. This is possible to disable, but at the cost of ReplayGain support. Work is currently being done on improving HD audio support within ExoPlayer.
+
+#### ReplayGain adjustments are not applied from supported tags
+
+Certain devices seem to have a bug in the media framework that breaks the audio processing required for ReplayGain adjustments. There is no known fix for this.
+
+#### Player pauses when music is reloaded
+
+This is intentional behavior to prevent unexpected events during library changes, such as sudden skipping, popping, or playback failing entirely.
+
+## Music problems
+
+#### Slow music loading
+
+Metadata extraction on Android can be extremely slow, primarily due to the in-efficiency of opening files. This makes certain music loads (Especially when the app is first installed) take exceedingly long, especially for libraries of 10k+ songs. Due to caching functionality however, subsequent loads should be somewhat faster.
+
+#### New music is not detected
+
+Due to battery concerns, Auxio does not watch the music library for changes by default. To enable this, turn on "Automatic reloading" in settings, or select "Refresh music" in settings whenever you change your music library. If this does not solve the problem, it is likely that your device is not updating the media database correctly. There is no reliable for this, but uploading music using a USB connection and/or rebooting the device may work.
+
+#### Several "Artist & Collaborator" artists instead of one "Artist" entry
+
+This is a problem with your artist tag configuration. Read [Artist System Overview]() for guidance on how to resolve it.
