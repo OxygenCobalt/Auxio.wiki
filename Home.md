@@ -1,6 +1,6 @@
 Welcome to the Auxio wiki.
 
-!!! Under construction !!!
+!!! Under construction with the intent to be stabilized in 3.0.0 !!!
 
 ### Frequent links
 
