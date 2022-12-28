@@ -41,6 +41,15 @@ Genres are grouped from songs with the same lowercase genre names. Since multipl
 
 ## Multi-value Tags
 
+Auxio has direct support for tags with multiple values in certain contexts, such as artist names. These can be split into two categories.
+
+**Native** multi-value tags have a standardized means of storing multiple values. This includes ID3v2.4 and Vorbis Comments. This is the highly recommended way to set up multi-value tags, but does not work on all formats.
+
+**Separator-based** multi-value tags delimit several values with a special character like "&" or ",". Auxio does not parse these by default, as it risks mangling certain names, such as "Black Country, New Road" becoming two artists named "Black Country" and "New Road". To enable them, select the "Multi-value separators" option in the settings menu and then select the characters you desire to be parsed. Undesired separator characters can also be escaped with a blackslash (ex. `\+`) in order to prevent some tags from being mis-interpreted as having multiple values. 
+
+Another aspect to note is that certain groups of multi-value tags are assumed to be ordered in the same way, such as the **artist**, **sort artist**, and **MusicBrainz artist ID** tags. Failure to do so may result in unexpected behavior.
+
+A full table of multi-value support can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Supported-Metadata). 
 
 ## Advanced Dates
 
