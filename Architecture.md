@@ -1,1 +1,1 @@
-The architecture document is currently under construction due to a large amount of architectural changes occurring in 3.0.0 that more or less obsoleted the prior document.
+The architecture document is currently under construction due to a large amount of architectural changes occurring in 3.0.0 that more or less obsoleted the prior document. In the mean time, one can look at the code documentation in order to have an idea of the app architecture.
