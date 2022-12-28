@@ -5,7 +5,7 @@ Welcome to the Auxio wiki.
 ### Frequent links
 
 - [Supported Audio Formats](https://github.com/OxygenCobalt/Auxio/wiki/Supported-Audio-Formats)
-- [Supported Metadata]()
+- [Supported Metadata](https://github.com/OxygenCobalt/Auxio/wiki/Supported-Metadata)
 - [Troubleshooting Audio Problems]()
 - [Troubleshooting Metadata Problems]()
 - [Why Are These Features Missing?](https://github.com/OxygenCobalt/Auxio/wiki/Why-Are-These-Features-Missing%3F)
