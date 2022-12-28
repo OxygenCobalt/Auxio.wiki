@@ -1,6 +1,10 @@
-Auxio supports the following formats with the following ReplayGain adjustments.
+This page provides a table of the state of audio format support in Auxio with the following fields:
+- **Format**: The file extension of the format.
+- **Playable**: Whether this file can be played.
+- **ReplayGain**: Whether this file has ReplayGain adjustment support.
+- **Notes**: Additional information.
 
-| Format | Supported | ReplayGain | Notes |
+| Format | Playable | ReplayGain | Notes |
 |--------|---------- |--------------------|-------|
 | AIFF | No | No | |
 | AAC | In MP4/M4A/MKA | In container format | Seeking is approximate ([More](https://exoplayer.dev/supported-formats.html)) |
