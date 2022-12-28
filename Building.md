@@ -2,7 +2,7 @@ Auxio relies on an (often mutating) range of extensions to ExoPlayer to function
 
 #### Linux & MacOS
 
-On Linux and MacOS, the [prebuild.py](https://github.com/OxygenCobalt/Auxio/blob/dev/prebuild.py) can be ran to make the components required for the app.
+On Linux and MacOS, the [prebuild.py](https://github.com/OxygenCobalt/Auxio/blob/dev/prebuild.py) script can be ran to make the components required for the app.
 
 #### Windows
 
