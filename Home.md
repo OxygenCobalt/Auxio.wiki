@@ -1,5 +1,7 @@
 Welcome to the Auxio wiki.
 
+!!! Under construction !!!
+
 ### Frequent links
 
 - [Supported Audio Formats](https://github.com/OxygenCobalt/Auxio/wiki/Supported-Audio-Formats)
