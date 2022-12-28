@@ -13,7 +13,7 @@ Lyrics, while a popular feature, will never be implemented for the following rea
 
 #### Tag Editor
 
-Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. I would personally recommend [Beets](https://beets.io/), [kid3](https://kid3.kde.org/), [Picard](https://picard.musicbrainz.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/).
+Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. I would personally recommend [Beets](https://beets.io/), [kid3](https://kid3.kde.org/), [Picard](https://picard.musicbrainz.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/) for editing tags.
 
 #### Last.fm scrobbling (or any remote metadata support)
 
@@ -37,7 +37,7 @@ I don't listen to music when I go to sleep, I listen to [Noice](https://github.c
 
 #### Playback speed
 
-I don't get use from listing to music faster or slower.
+I don't get use from listening to music faster or slower.
 
 #### Last Added and Play Counts
 
