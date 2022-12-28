@@ -24,6 +24,10 @@ This is intentional behavior to prevent unexpected events during library changes
 
 Metadata extraction on Android can be extremely slow, primarily due to the in-efficiency of opening files. This makes certain music loads (Especially when the app is first installed) take exceedingly long, especially for libraries of 10k+ songs. Due to caching functionality however, subsequent loads should be somewhat faster.
 
+#### Several "Artist & Collaborator" artists instead of one "A" artist
+
+This implies that your artist tags are configured incorrectly, either through poor tag use or unconfigured mulit-value separators. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#multi-value-tags).
+
 #### New music is not detected
 
 Due to battery concerns, Auxio does not watch the music library for changes by default. To enable this, turn on "Automatic reloading" in settings, or select "Refresh music" in settings whenever you change your music library. If this does not solve the problem, it is likely that your device is not updating the media database correctly. There is no reliable fix for this, but uploading music using a USB connection and/or rebooting the device may work.
@@ -31,8 +35,4 @@ Due to battery concerns, Auxio does not watch the music library for changes by d
 #### Auxio "forgets" music when the library updates
 
 Auxio by default identifies music through it's metadata. If it changes, the song can no longer be identified, causing it to disappear from "persisted" data like the playback state. This can be resolved by using a more stable MusicBrainz ID. [More Info](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#musicbrainz-ids).
-
-#### Several "Artist & Collaborator" artists when there should just be one "A" artist.
-
-This implies that your artist tags are configured incorrectly, either through poor tag use or unconfigured mulit-value separators. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#multi-value-tags).
 
