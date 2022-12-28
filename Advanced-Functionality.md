@@ -41,22 +41,27 @@ Genres are grouped from songs with the same lowercase genre names. Since multipl
 
 Auxio has direct support for tags with multiple values in certain contexts, such as artist names. These can be split into two categories.
 
-**Native** multi-value tags have a standardized means of storing multiple values. This includes ID3v2.4 and Vorbis Comments. This is the highly recommended way to set up multi-value tags, but does not work on all formats.
+#### Native multi-value tags
+Multi-value tags whose format has a standardize means of denoting multiple values. Examples incluide ID3v2.4 and Vorbis Comments. This is the recommended way to set up multi-value tags, but does not work on all formats.
 
-**Separator-based** multi-value tags delimit several values with a special character like "&" or ",". Auxio does not parse these by default, as it risks mangling certain names, such as "Black Country, New Road" becoming two artists named "Black Country" and "New Road". To enable them, select the "Multi-value separators" option in the settings menu and then select the characters you desire to be parsed. Undesired separator characters can also be escaped with a blackslash (ex. `\+`) in order to prevent some tags from being mis-interpreted as having multiple values. 
+#### Separator-based multi-value tags.
+Multi-value tags that delimit several values with a special character like "&" or ",". Auxio does not parse these by default, as it risks mangling certain names, such as "Black Country, New Road" becoming two artists named "Black Country" and "New Road". To enable them, select the "Multi-value separators" option in the settings menu and then select the characters you desire to be parsed. Undesired separator characters can also be escaped with a blackslash (ex. `\+`) in order to prevent some tags from being mis-interpreted as having multiple values. 
 
-Another aspect to note is that certain groups of multi-value tags are assumed to be ordered in the same way, such as the **artist**, **sort artist**, and **MusicBrainz Artist ID** tags. Failure to do so may result in unexpected behavior.
-
-A full table of multi-value support can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Supported-Metadata). 
+#### Combined multi-value tags
+Some groups of multi-value tags are combined into single pieces of information to be used in more complex library data. For example, the values for the **Artist**, **Sort artist**, and **Artist MusicBrainz ID** tags are combined into artist entries based on each triplet of values. If these tag groups are not properly ordered, unexpected behavior may occur.
 
 ## Dates
 
-Auxio has direct support for date information more specific than a plain year value. These can be split into three categories:
-- **Basic Dates**: Dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision in other frames.
-- **Timestamp Dates**: Dates that contain a precise timestamp instead of just a year value. Auxio uses the ID3v2 subset of ISO-8601 for these tags. These timestamps are usually formatted as `yyyy-mm-dd hh-mm-ss`, with variable precision being allowed (for example, `yyyy-mm`).
-- **Original Dates**: Dates that signify when the original work was created in the context of a remix cover. These are always preferred over other types of dates, as they tend to provide more accurate information.
+Auxio has support for extended data information, allowing more accurate date information about Songs and Albums. When possible, the app will try to sort by these more accurate dates. Most dates are shown in the UI was a plain year value, but if the date is more precise, a month value will also be shown (ex. Dec 2022). Date information can largely be separated into three categories.
 
-When Auxio is able to use a more precise date, the UI will sort accordingly. This allows Albums released in the same year to be properly differentiated when sorting. Additional, Auxio will also display a month value with more precise dates instead of just a year (ex. Jan 2020).
+#### Basic Dates
+Dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision through non-timestamp formats.
+
+#### Timestamp Dates
+Dates that contain a precise timestamp instead of just a year value. Auxio uses the ID3v2 subset of ISO-8601 for these tags. These timestamps are usually formatted as `yyyy-mm-dd hh-mm-ss`, with variable precision being allowed (for example, `yyyy-mm`).
+
+#### Original Dates
+Dates that signify when the original work was created in the context of a remix cover. These are always preferred over other types of dates, as they tend to provide more accurate information. The structure of these tags are either Basic Dates or Timestamp Dates spending on the format.
 
 ## MusicBrainz IDs
 
