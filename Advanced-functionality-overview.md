@@ -48,3 +48,5 @@ Genres are grouped from songs with the same lowercase genre names. Since multipl
 
 ## Release Types and Sort Tags
 
+## Search
+
