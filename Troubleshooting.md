@@ -8,7 +8,7 @@ ExoPlayer does more audio processing than other media frameworks, which can resu
 
 #### HD audio sounds lower-quality
 
-ExoPlayer downsamples all audio streams to 16-bit PCM by default, including higher-quality 32-bit streams. This is possible to disable, but at the cost of ReplayGain support. Work is currently being done on improving HD audio support within ExoPlayer. Progress on alleviating the issue can be followed [here](https://github.com/OxygenCobalt/Auxio/issues/174).
+ExoPlayer downsamples all audio streams to 16-bit PCM by default, including higher-quality 32-bit streams. This is possible to disable, but at the cost of ReplayGain support. Work is currently being done on improving HD audio support within ExoPlayer and can be followed [here](https://github.com/OxygenCobalt/Auxio/issues/174).
 
 #### ReplayGain adjustments are not applied from supported tags
 
