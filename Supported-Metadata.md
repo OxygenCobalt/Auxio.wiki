@@ -15,7 +15,7 @@ This page provides the current state of metadata support in Auxio.
 | MusicBrainz Album Artist ID | `TXXX:MusicBrainz Album Artist Id` | `TXXX:MusicBrainz Album Artist Id` | No | `----:MusicBrainz Album Artist Id` | `MUSICBRAINZ_RELEASEGROUPID` | Multiple values allowed. [More Info](https://musicbrainz.org/doc/MusicBrainz_Identifier) |
 | MusicBrainz Album ID | `TXXX:MusicBrainz Release Group Id` | `TXXX:MusicBrainz Release Group Id` | No | `----:MusicBrainz Release Group Id` | `MUSICBRAINZ_RELEASEGROUPID` | [More Info](https://musicbrainz.org/doc/MusicBrainz_Identifier) |
 | MusicBrainz Track ID | `TXXX:MusicBrainz Release Track Id` | `TXXX:MusicBrainz Release Track Id` | No | `----:MusicBrainz Release Track Id` | `MUSICBRAINZ_RELEASETRACKID` | [More Info](https://musicbrainz.org/doc/MusicBrainz_Identifier) |
-| Multi-value support | With NUL terminators | With separators | With separators | With separators | With multiple comments with the same name | |
+| Multi-value support | With NUL terminators | With separators | With separators | With separators | With multiple comments of same name | |
 | Original Date | `TDOR` (Timestamp) | `TORY` (`yyyy`), `TDAT` (`mmdd`), `TIME` (`hhmm`) | No | No | `ORIGINALDATE` (Timestamp) | Overrides Date. [Timestamp Format](https://id3.org/id3v2.4.0-structure) ("The timestamp fields are...") |
 | Release Type | `TXXX:MusicBrainz Album Type`, `GRP1` (iTunes) | `TXXX:MusicBrainz Album Type`, `GRP1` (iTunes) | No | `----:MusicBrainz Album Type` | `MUSICBRAINZ_ALBUMARTISTID` | Multiple values allowed. [More Info](https://musicbrainz.org/doc/Release_Group/Type) |
 | Sort Album | `TSOA` | No | No | `soal` | `ALBUMSORT` | |
