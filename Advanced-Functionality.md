@@ -48,7 +48,7 @@ Multi-value tags whose format has a standardize means of denoting multiple value
 Multi-value tags that delimit several values with a special character like "&" or ",". Auxio does not parse these by default, as it risks mangling certain names, such as "Black Country, New Road" becoming two artists named "Black Country" and "New Road". To enable them, select the "Multi-value separators" option in the settings menu and then select the characters you desire to be parsed. Undesired separator characters can also be escaped with a blackslash (ex. `\+`) in order to prevent some tags from being mis-interpreted as having multiple values. 
 
 #### Combined multi-value tags
-Some groups of multi-value tags are combined into single pieces of information to be used in more complex library data. For example, the values for the **Artist**, **Sort artist**, and **Artist MusicBrainz ID** tags are combined into artist entries based on each triplet of values. If these tag groups are not properly ordered, unexpected behavior may occur.
+Some groups of multi-value tags are combined into single pieces of information to be used in more complex library data. For example, the values for the **Artist**, **Sort artist**, and **Artist MusicBrainz ID** tags are combined into artist entries based on each triplet of values. If the values of these tag groups are not in the same order, unexpected behavior may occur.
 
 ## Dates
 
