@@ -55,13 +55,13 @@ Some groups of multi-value tags are combined into single pieces of information t
 Auxio has support for extended data information, allowing more accurate date information about Songs and Albums. When possible, the app will try to sort by these more accurate dates. Most dates are shown in the UI was a plain year value, but if the date is more precise, a month value will also be shown (ex. Dec 2022). Date information can largely be separated into three categories.
 
 #### Basic Dates
-Dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision through non-timestamp formats.
+These are dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision through non-timestamp formats.
 
 #### Timestamp Dates
-Dates that contain a precise timestamp instead of just a year value. Auxio uses the ID3v2 subset of ISO-8601 for these tags. These timestamps are usually formatted as `yyyy-mm-dd hh-mm-ss`, with variable precision being allowed (for example, `yyyy-mm`).
+These are dates that contain a precise timestamp instead of just a year value. Auxio uses the ID3v2.4 subset of ISO-8601 for these tags. These timestamps are usually formatted as `yyyy-mm-dd hh-mm-ss`, with variable precision being allowed (for example, `yyyy-mm`).
 
 #### Original Dates
-Dates that signify when the original work was created in the context of a remix cover. These are always preferred over other types of dates, as they tend to provide more accurate information. The structure of these tags are either Basic Dates or Timestamp Dates spending on the format.
+These are dates that signify when the original work was created in the context of a remix or cover. These are always preferred over other types of dates, as they tend to provide more accurate information. The structure of these tags are either Basic Dates or Timestamp Dates spending on the metadata format.
 
 ## MusicBrainz IDs
 
