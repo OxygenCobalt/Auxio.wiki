@@ -3,6 +3,7 @@ One of the reasons I built Auxio was out of frustration with other FOSS android 
 As a result, I only tend to work on features that:
 1. Benefit *my* use.
 2. Are in line with Auxio's purpose as a **music player**.
+3. Will not be an unstable technical nightmare when implemented.
 
 The following is a list of some of the most commonly requested features that will not be implemented. A full list can be found [here](https://github.com/OxygenCobalt/Auxio/issues?q=label%3Awontadd-technical%2Cwontadd-out-of-scope+).
 
