@@ -8,7 +8,7 @@ Albums are grouped from songs that share the same [MusicBrainz Release Group ID]
 
 ### Artists
 
-Auxio's artist system differs from other music players. Vaguely inspired by Spotify, it attempts to unify album artist and artist information into a single list, instead of two disjoint lists of artists and album artists. The following is a simplified explanation of how Auxio attempts to achieve such. If you want more technical information, you can read the [original multi-artist thread](https://github.com/OxygenCobalt/Auxio/issues/195) where the system was originally formulated.
+Auxio's artist system differs from other music players. Vaguely inspired by Spotify, it attempts to unify album artist and artist information into a single list, instead of two disjoint lists for artists and album artists. The following is a simplified explanation of how Auxio attempts to achieve such. If you want more technical information, you can read the [original multi-artist thread](https://github.com/OxygenCobalt/Auxio/issues/195) where the system was formulated.
 
 #### Artist and Album Artist tag use
 
