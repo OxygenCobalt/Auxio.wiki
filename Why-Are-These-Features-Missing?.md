@@ -19,7 +19,7 @@ Lyrics, while a popular feature, will never be implemented for the following rea
 
 Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. I would personally recommend [Beets](https://beets.io/), [kid3](https://kid3.kde.org/), [Picard](https://picard.musicbrainz.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/) for editing tags.
 
-#### Last.fm scrobbling (or any remote metadata support)
+#### Last.fm scrobbling / Internet metadata
 
 Not only do I not get any use from scrobbling, last.fm is a non-free network service that I do not want this app to connect to in the first place. In general, I will not implement any connectivity features unless Auxio becomes a music streaming client, which is unlikely as it stands.
 
