@@ -22,7 +22,6 @@ This page provides the current state of metadata support in Auxio.
 | Sort Title | `TSOT` | No | No | `sonm` | `TITLESORT` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#sort-tags) |
 | Track | `TRCK` | `TRCK` | Android | `trkn` | `TRACKNUMBER` | Totals are ignored. |
 | Title | `TIT2` | `TIT2` | Android | `nam` | `TITLE` | |
-| Year dates | No | `TYER` | Android | `day` | `YEAR` | Formatted as YYYY |
 
 ## Key
 - `identifier` -  Specific tag name that Auxio directly supports
