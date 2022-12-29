@@ -1,7 +1,5 @@
 This page provides the current state of metadata support in Auxio.
 
-#### Tag support
-
 | Metadata | ID3v2.4 | ID3v2.3 | ID3v1 | MP4 / M4A | Vorbis Comments | Notes |
 |----------|---------|---------|------ |-----------|-----------------|-------|
 | Album | `TALB` | `TALB` | Android | `alb` | `ALBUM` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#albums) |
