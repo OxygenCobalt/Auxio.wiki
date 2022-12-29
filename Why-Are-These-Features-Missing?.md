@@ -18,7 +18,9 @@ Lyrics, while a popular feature, will never be implemented for the following rea
 
 #### Tag Editor
 
-Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. I would personally recommend [Beets](https://beets.io/), [kid3](https://kid3.kde.org/), [Picard](https://picard.musicbrainz.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/) for editing tags.
+Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. Another major blocker is the poor state of modifying the filesystem on modern android, due to the same "Scoped Storage" limitations that block lyric support.
+
+I would personally recommend [Beets](https://beets.io/), [kid3](https://kid3.kde.org/), [Picard](https://picard.musicbrainz.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/) for editing tags.
 
 #### Last.fm scrobbling / Internet metadata
 
