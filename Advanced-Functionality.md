@@ -84,7 +84,7 @@ The way a Release Type field should be formatted is somewhat complicated and spe
 - `album, compilation` - Compilation
 - `album, mixtape/street` - Mixtape
 - `album, soundtrack` - Soundtrack
-- `album, dj-mix` -> Mix
+- `album, dj-mix` - Mix
 - `album, live` - Live album
 - `single, remix` - Remix single
 
