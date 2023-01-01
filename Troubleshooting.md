@@ -28,6 +28,10 @@ Metadata extraction on Android can be extremely slow, primarily due to the in-ef
 
 This implies that your artist tags are configured incorrectly, either through poor tag use or unconfigured mulit-value separators. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#multi-value-tags).
 
+#### Several duplicate artist entries instead of one artist entry
+
+This occurs if you only partially tag your library with MusicBrainz Artist IDs. Auxio considers Artists with MusicBrainz IDs and Artists without MusicBrainz IDs to be different, so doing such will result in two artist entries instead of one. This can be resolved by either completely using or completely removing MusicBrainz IDs in your library.
+
 #### New music is not detected
 
 Due to battery concerns, Auxio does not watch the music library for changes by default. To enable this, turn on "Automatic reloading" in settings, or select "Refresh music" in settings whenever you change your music library. If this does not solve the problem, it is likely that your device is not updating the media database correctly. There is no reliable fix for this, but uploading music using a USB connection and/or rebooting the device may work.
