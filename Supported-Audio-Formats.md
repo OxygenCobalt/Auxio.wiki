@@ -6,13 +6,13 @@ This page provides the current state of audio format support in Auxio.
 | AAC | In container | In container | Seeking is approximate ([More](https://exoplayer.dev/supported-formats.html)) |
 | APE | No | No | |
 | ASF / WMA | No | No | |
-| FLAC | In container or standalone | `R128_*_GAIN` or `TXXX:replaygain_*_gain` | Uses LibFLAC below Android 8.1 ([More](https://github.com/google/ExoPlayer/tree/release-v2/extensions/flac)) |
+| FLAC | In container or standalone | `replaygain_*_gain` or `TXXX:replaygain_*_gain` | Uses LibFLAC below Android 8.1 ([More](https://github.com/google/ExoPlayer/tree/release-v2/extensions/flac)) |
 | MKA | Containing supported formats | ? | |
 | MP1 / MP2 | ? | ? | No Testing Done |
 | MP3 | Yes |`TXXX:replaygain_*_gain` | Seeking may be approximate ([More](https://exoplayer.dev/supported-formats.html)) |
 | MP4/M4A | Containing supported formats | `----:REPLAYGAIN_*_GAIN` | See AAC |
 | Opus | In container | `R128_*_GAIN`  | `opus` file extension will not be recognized below Android 10 ([More](https://github.com/OxygenCobalt/Auxio/issues/259)) |
-| Vorbis | In container | `R128_*_GAIN` | |
+| Vorbis | In container | `replaygain_*_gain` | |
 | WAV | Yes | `TXXX:replaygain_*_gain` | |
 
 ## Key
