@@ -19,6 +19,6 @@ This page provides the current state of audio format support in Auxio.
 - `TXXX:desc` - ID3v2 `TXXX` frame with specified description
 - `----:desc` - MP4 `----` atom with specified description
 - `replaygain_*_gain` - ReplayGain tags formatted as `(+/-) (Decibel Adjustment) dB`.
-- `r128_*_gain` - ReplayGain tags formatted as `(+/-) (Decibel Adjustment x 256) dB`.
+- `R128_*_GAIN` - ReplayGain tags formatted as `(+/-) (Decibel Adjustment x 256) dB`.
 - **In Container** - Supported only in container format (Like MP4, OGG, or MKA)
 - **No** - No support 
