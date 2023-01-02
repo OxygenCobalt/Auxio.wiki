@@ -10,10 +10,6 @@ ExoPlayer does more audio processing than other media frameworks, which can resu
 
 ExoPlayer downsamples all audio streams to 16-bit PCM by default, including higher-quality 32-bit streams. This is possible to disable, but at the cost of ReplayGain support. Work is currently being done on improving HD audio support within ExoPlayer and can be followed [here](https://github.com/OxygenCobalt/Auxio/issues/174).
 
-#### ReplayGain adjustments are not applied from supported tags
-
-Certain devices seem to have a bug in the media framework that breaks the audio processing required for ReplayGain adjustments. There is no known fix for this.
-
 #### Player pauses when music is reloaded
 
 This is intentional behavior to prevent unexpected events during library changes, such as sudden skipping, popping, or playback failing entirely.
