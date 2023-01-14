@@ -59,6 +59,9 @@ Auxio has support for extended data information, allowing more accurate date inf
 #### Basic Dates
 These are dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision through non-timestamp formats.
 
+#### "Yearstamp" Dates
+These are non-standard dates where the year value is deliberately overloaded to a value formatted like `YYYYMMDD`. Support for these is limited due to the small amount of files with such formatting.
+
 #### Timestamp Dates
 These are dates that contain a precise timestamp instead of just a year value. Auxio uses the ID3v2.4 subset of ISO-8601 for these tags. These timestamps are usually formatted as `yyyy-mm-dd hh-mm-ss`, with variable precision being allowed (for example, `yyyy-mm`).
 
