@@ -23,7 +23,7 @@ In the grouping process, Songs and Albums are simultaneously grouped into artist
 #### Edge cases
 
 There are a few notable edge cases with the artist system:
-- Artist entries are free to link themselves to album if one of their songs come from it, but that doesn't mean the album will be linked to the artist. 
+- Artist entries are free to link themselves to an album if one of their songs come from it, but that doesn't mean the album will be linked to the artist. 
 - "Collaborator" artists may be created from individual-song artist credits that may be linked to just a single song and album. If these are not desired, enabling "Hide Collaborators" in settings will hide them from the library, albeit not elsewhere in the app.
 - "Wildcard" artists can be created if they were solely linked to album instances, such as "Various Artists". These artists contain no songs, and thus functionality in these artists will be reduced.
 
