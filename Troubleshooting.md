@@ -37,7 +37,7 @@ Auxio by default identifies music through it's metadata. If it changes, the song
 
 #### Several "Artist & Collaborator" artists instead of one "A" artist
 
-This implies that your artist tags are configured incorrectly, either through poor tag use or unconfigured multi-value separators. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#multi-value-tags).
+This implies that your artist tags are configured incorrectly, either through poor tag use or unconfigured multi-value separators. This is common with taggers like MusicBrainz Picard or Beets that still naively write delimited values to maximize player compatibility. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#multi-value-tags).
 
 #### Several duplicate artist entries instead of one artist entry
 
