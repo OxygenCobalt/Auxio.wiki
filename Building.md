@@ -3,7 +3,7 @@ Auxio relies on an (often mutating) range of extensions to ExoPlayer to function
 #### Linux & MacOS
 
 On Linux and MacOS, the app can be built as follows:
-1. Download the R21 Android NDK from [here](https://github.com/android/ndk/wiki/Unsupported-Downloads#r21e) this is the latest NDK supported by the FLAC extension. 
+1. Download the R21 Android NDK from [here](https://github.com/android/ndk/wiki/Unsupported-Downloads#r21e). This is the latest NDK supported by the FLAC extension. 
 2. Clone the [Auxio](https://github.com/OxygenCobalt/Auxio) repository. This tutorial assumes that the `master` branch is used.
 3. Run `python3 prebuild.py` to automatically clone and build the extensions required. If prompted, select the r21 NDK that you just installed.
 4. Run `./gradlew installDebug` to install a debug version to your device, `./gradlew installRelease` to make an (unsigned) release build, or open the project in Android Studio to start writing code.
@@ -12,7 +12,7 @@ On Linux and MacOS, the app can be built as follows:
 
 On Windows, pre-build script is not supported, so it must be done manually. This tutorial is written under the assumption that Windows Powershell is used with `git` and `curl` installed.
 
-1. Download the R21 Android NDK from [here](https://github.com/android/ndk/wiki/Unsupported-Downloads#r21e) this is the latest NDK supported by the FLAC extension. 
+1. Download the R21 Android NDK from [here](https://github.com/android/ndk/wiki/Unsupported-Downloads#r21e). This is the latest NDK supported by the FLAC extension. 
 2. Clone the [Auxio](https://github.com/OxygenCobalt/Auxio) repository. This tutorial assumes that the `master` branch is used.
 3. Clone [Auxio's Fork of ExoPlayer](https://github.com/OxygenCobalt/ExoPlayer) to a suitable location. `cd` into the cloned repository.
 4. Run `git checkout auxio` in order to switch to the patched version of ExoPlayer used in the app. If this is not done, features like multi-value D3v2 tags will not be supported.
