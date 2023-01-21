@@ -3,8 +3,8 @@ This page provides the current state of metadata support in Auxio.
 | Metadata | ID3v2.4 | ID3v2.3 | ID3v1 | MP4 / M4A | Vorbis Comments | Notes |
 |----------|---------|---------|------ |-----------|-----------------|-------|
 | Album | `TALB` | `TALB` | Android | `alb` | `ALBUM` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#albums) |
-| Album Artist | `TPE2` | `TPE2` | No | `aART` | `ALBUMARTIST` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#artists) |
-| Artist | `TPE1` | `TPE1` | Android | `ART` | `ARTIST` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#artists) |
+| Album Artist | `TPE2`, `TXXX:ALBUMARTISTS` | `TPE2` | No | `aART` | `ALBUMARTIST`, `ALBUMARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#artists) |
+| Artist | `TPE1`, `TXXX:ARTISTS` | `TPE1` | Android | `ART` | `ARTIST`, `ARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#artists) |
 | Basic Date | No |`TORY` / `TYER` ([Format](https://id3.org/id3v2.3.0#TYER)) + `TDAT` ([Format](https://id3.org/id3v2.3.0#TDAT)) + `TIME` ([Format](https://id3.org/id3v2.3.0#TIME)) | Android | `day` | `YEAR` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#dates) |
 | Disc | `TPOS` | `TPOS` | No | `disk` | `DISCNUMBER` | Totals are ignored |
 | Timestamp Date | `TDOR`, `TDRC`, `TDRL` | No | No | `ORIGINALDATE`, `DATE` | No | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#dates) |
@@ -17,8 +17,8 @@ This page provides the current state of metadata support in Auxio.
 | Original Date | `TDOR` (Timestamp) | `TORY` (`yyyy`), `TDAT` (`mmdd`), `TIME` (`hhmm`) | No | No | `ORIGINALDATE` (Timestamp) | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#dates) |
 | Release Type | `TXXX:MusicBrainz Album Type`, `GRP1` (iTunes) | `TXXX:MusicBrainz Album Type`, `GRP1` (iTunes) | No | `----:MusicBrainz Album Type` | `RELEASETYPE` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#release-types) |
 | Sort Album | `TSOA` | No | No | `soal` | `ALBUMSORT` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#sort-tags) |
-| Sort Album Artist | `TSO2` (iTunes) | No | No |  `soaa` | `ALBUMARTISTSORT` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#sort-tags) |
-| Sort Artist | `TSOP` | No | No | `soar` | `SORTARTIST` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#sort-tags) |
+| Sort Album Artist | `TSO2` (iTunes), `TXXX:ALBUMARTISTS_SORT` | No | No |  `soaa` | `ALBUMARTISTSORT`, `ALBUMARTISTS_SORT` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#sort-tags) |
+| Sort Artist | `TSOP`, `TXXX:ARTISTS_SORT` | No | No | `soar` | `SORTARTIST`, `ARTISTS_SORT` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#sort-tags) |
 | Sort Title | `TSOT` | No | No | `sonm` | `TITLESORT` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality-Overview#sort-tags) |
 | Track | `TRCK` | `TRCK` | Android | `trkn` | `TRACKNUMBER` | Totals are ignored. |
 | Title | `TIT2` | `TIT2` | Android | `nam` | `TITLE` | |
