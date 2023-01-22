@@ -2,7 +2,7 @@ This page provides the current state of metadata support in Auxio.
 
 | Metadata | ID3v2.4 | ID3v2.3 | ID3v1 | MP4 / M4A | Vorbis Comments | Notes |
 |----------|---------|---------|------ |-----------|-----------------|-------|
-| Album | `TALB` | `TALB` | Android | `alb` | `ALBUM` | |
+| Album | `TALB` | `TALB` | Android | `alb` | `ALBUM` |[More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#albums) |
 | Album Artist | `TPE2`, `TXXX:ALBUMARTISTS` | `TPE2` | No | `aART` | `ALBUMARTIST`, `ALBUMARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
 | Artist | `TPE1`, `TXXX:ARTISTS` | `TPE1` | Android | `ART` | `ARTIST`, `ARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
 | Basic Date | No |`TORY` / `TYER` ([Format](https://id3.org/id3v2.3.0#TYER)) + `TDAT` ([Format](https://id3.org/id3v2.3.0#TDAT)) + `TIME` ([Format](https://id3.org/id3v2.3.0#TIME)) | Android | `day` | `YEAR` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#dates) |
