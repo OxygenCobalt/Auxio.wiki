@@ -4,7 +4,7 @@ This page provides the current state of audio format support in Auxio.
 |--------|---------- |--------------------|-------|
 | AIFF | No | No | |
 | AAC | In container | In container | Seeking is approximate ([More](https://exoplayer.dev/supported-formats.html)) |
-| APE | No | No | |
+| APE | No | No | Proprietary |
 | ASF / WMA | No | No | |
 | DSF | No | No | |
 | FLAC | In container or standalone | `replaygain_*_gain` or `TXXX:replaygain_*_gain` | Uses LibFLAC below Android 8.1 ([More](https://github.com/google/ExoPlayer/tree/release-v2/extensions/flac)) |
