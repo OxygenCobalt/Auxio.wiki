@@ -54,7 +54,7 @@ Some groups of multi-value tags are combined into single pieces of information t
 
 ## Dates
 
-Auxio has support for extended data information, allowing more accurate date information about Songs and Albums. When possible, the app will try to sort by these more accurate dates. Most dates are shown in the UI was a plain year value, but if the date is more precise, a month value will also be shown (ex. Dec 2022). Date information can largely be separated into three categories.
+Auxio has support for extended data information, allowing more accurate date information about Songs and Albums. When possible, the app will try to sort by these more accurate dates. Most dates are shown in the UI was a plain year value, but if the date is more precise, a month value will also be shown (ex. Dec 2022). Date information can largely be separated into the following categories.
 
 #### Basic Dates
 These are dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision through non-timestamp formats.
