@@ -4,13 +4,13 @@ This page provides the current state of audio format support in Auxio.
 |--------|---------- |--------------------|-------|
 | AIFF | No | No | Could be patched in |
 | AAC | In container | In container | Seeking is approximate ([More](https://exoplayer.dev/supported-formats.html)) |
-| ALAC | No | No | Possible with FFMpeg extension |
+| ALAC | No | No | Possible with FFMpeg extension ([More](https://github.com/OxygenCobalt/Auxio/issues/346)) |
 | APE | No | No | Could be patched in |
 | ASF | No | No | Could be patched in |
 | DSF | No | No | Could be patched in |
 | FLAC | In container or standalone | `replaygain_*_gain` or `TXXX:replaygain_*_gain` | Uses LibFLAC below Android 8.1 ([More](https://github.com/google/ExoPlayer/tree/release-v2/extensions/flac)) |
 | MKA | Containing supported formats | ? | |
-| MP1 / MP2 | No | No | Possible with FFMpeg extension |
+| MP1 / MP2 | No | No | Possible with FFMpeg extension ([More](https://github.com/OxygenCobalt/Auxio/issues/346)) |
 | MP3 | Yes |`TXXX:replaygain_*_gain` | Seeking may be approximate ([More](https://exoplayer.dev/supported-formats.html)) |
 | MP4/M4A | Containing supported formats | `----:REPLAYGAIN_*_GAIN` | See AAC |
 | Opus | In container | Base adjustment + `R128_*_GAIN`  | `opus` file extension will not be recognized below Android 10 ([More](https://github.com/OxygenCobalt/Auxio/issues/259)) |
