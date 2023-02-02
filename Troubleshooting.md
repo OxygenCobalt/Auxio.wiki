@@ -35,9 +35,13 @@ Metadata extraction on Android can be extremely slow, primarily due to the in-ef
 
 Auxio by default identifies music through it's metadata. If it changes, the song can no longer be identified, causing it to disappear from "persisted" data like the playback state. This can be resolved by using a more stable MusicBrainz ID. [More Info](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#musicbrainz-ids).
 
-#### Several "Artist & Collaborator" artists instead of one "A" artist
+#### Several "Artist & Collaborator" artists instead of one "Artist" artist
 
 This implies that your artist tags are configured incorrectly, either through poor tag use or unconfigured multi-value separators. This is common with taggers like MusicBrainz Picard or Beets that still naively write delimited values to maximize player compatibility. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#multi-value-tags).
+
+#### Several duplicate albums with different artists
+
+This is likely caused by incorrect artist tagging. When grouping albums from songs, Auxio treats Songs with the same album name, but different artist names, as belonging to different albums. To fix this, you can leverage the "Album Artist" tag to create consistent artist naming for all songs in an album, while still using different artist values individually. More info can be found More info can be found More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#albums) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists).
 
 #### Several duplicate artist entries instead of one artist entry
 
