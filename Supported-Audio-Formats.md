@@ -3,7 +3,7 @@ This page provides the current state of audio format support in Auxio.
 | Format | Playable | ReplayGain | Notes |
 |--------|---------- |--------------------|-------|
 | AIFF | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361) |
-| AAC | In container | In container | Seeking is approximate ([More](https://exoplayer.dev/supported-formats.html)) |
+| AAC | In container or standalone | In container | Seeking is approximate ([More](https://exoplayer.dev/supported-formats.html)) |
 | ALAC | No | No | Coming Soon! |
 | APE | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361)  |
 | ASF/WMA | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361)  |
