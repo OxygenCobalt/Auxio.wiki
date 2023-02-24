@@ -8,7 +8,7 @@ This page provides the current state of audio format support in Auxio.
 | APE | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361)  |
 | ASF/WMA | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361)  |
 | DSD/DSF | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361)  |
-| FLAC | In container or standalone | `replaygain_*_gain` or `TXXX:replaygain_*_gain` | Uses FFMpeg below Android 8.1 ([More](https://github.com/google/ExoPlayer/tree/release-v2/extensions/flac)) |
+| FLAC | In container or standalone | `replaygain_*_gain` or `TXXX:replaygain_*_gain` | Uses FFMpeg below Android 8.1 |
 | MKA | Containing supported formats | ? | |
 | MP1 / MP2 | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361) |
 | MP3 | Yes |`TXXX:replaygain_*_gain` | Seeking may be approximate ([More](https://exoplayer.dev/supported-formats.html)) |
