@@ -19,6 +19,6 @@ Auxio is Free Software: You can use, study share and improve it at your will. Sp
 |-----------------------------------------------------------------------|------------------------------------------|------------|
 | [Material Files](https://github.com/zhanghai/MaterialFiles)           | [Hai Zhang](https://github.com/zhanghai) | GPLv3 |
 | [Music Player GO](https://github.com/enricocid/Music-Player-GO)       | [Enrico D'Ortenzio](https://github.com/enricocid)  | GPLv3 |
-| [Vanilla Music](https://github.com/vanilla-music/vanilla)             | [Vanilla Music](https://github.com/vanilla-music/vanilla) | GPLv3 |
+| [Vanilla Music](https://github.com/vanilla-music/vanilla)             | [Adrian Ulrich](https://github.com/adrian-bl) | GPLv3 |
 | [Vinyl Music Player](https://github.com/AdrienPoupa/VinylMusicPlayer) | [Adrien Poupa](https://github.com/AdrienPoupa), [Karim Abou Zeid](https://github.com/kabouzeid) | GPLv3 |
 | [Mutagen](https://github.com/quodlibet/mutagen) | [Christoph Reiter](https://github.com/lazka) | GPLv2 |
