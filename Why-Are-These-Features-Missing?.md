@@ -50,6 +50,10 @@ I don't listen to music when I go to sleep, I listen to [Noice](https://github.c
 
 I don't get use from listening to music faster or slower.
 
+#### Crossfading
+
+Crossfading actually is [impossible](https://github.com/google/ExoPlayer/issues/3438) with ExoPlayer as it currently stands, as it completely breaks the timeline model (Where does one song end and another start?).
+
 #### Last Added and Play Counts
 
 I don't get use from seeing previously added items (I usually know what I've just added), nor do I care for play counts.
