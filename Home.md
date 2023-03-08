@@ -11,6 +11,5 @@ Welcome to the Auxio wiki.
 
 ### Technical Information
 
-- [Building](https://github.com/OxygenCobalt/Auxio/wiki/Building)
 - [Licenses](https://github.com/OxygenCobalt/Auxio/wiki/Licenses)
 - [Architecture](https://github.com/OxygenCobalt/Auxio/wiki/Architecture)
