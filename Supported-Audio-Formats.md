@@ -13,7 +13,7 @@ This page provides the current state of audio format support in Auxio.
 | MP1 / MP2 | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361) |
 | MP3 | Yes |`TXXX:replaygain_*_gain` | Seeking may be approximate ([More](https://exoplayer.dev/supported-formats.html)) |
 | MP4/M4A | Containing supported formats | `----:REPLAYGAIN_*_GAIN` | See AAC |
-| Opus | In container | Base adjustment + `R128_*_GAIN`/`REPLAYGAIN_*_GAIN`  | `opus` file extension will not be recognized below Android 10 ([More](https://github.com/OxygenCobalt/Auxio/issues/259)) |
+| Opus | In container | Base adjustment + `R128_*_GAIN` or `REPLAYGAIN_*_GAIN`  | `opus` file extension will not be recognized below Android 10 ([More](https://github.com/OxygenCobalt/Auxio/issues/259)) |
 | Vorbis | In container | `replaygain_*_gain` | |
 | WAV | Yes | `TXXX:replaygain_*_gain` | |
 | WAVPack | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361) |
