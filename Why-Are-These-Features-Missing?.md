@@ -40,7 +40,7 @@ Algorithmic recommendations can be neat, but I am also not a tech company with a
 
 #### Built-in equalizer
 
-Again, the needs of an Equalizer and the needs of Auxio are too different to combine into a single app without both becoming in-adequate. In Auxio does have support for external equalizer support, such as through the (highly recommended) [Wavelet](https://github.com/Pittvandewitt/Wavelet).
+Again, the needs of an Equalizer and the needs of Auxio are too different to combine into a single app without both becoming in-adequate. Auxio does have support for external equalizer support, such as through the (highly recommended) [Wavelet](https://github.com/Pittvandewitt/Wavelet).
 
 #### Sleep Timer
 
