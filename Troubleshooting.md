@@ -25,7 +25,7 @@ This can be derived from a variety of reasons.
 - Rebooting the device may cause the it to scan the music library and recognize your music.
 - Try transferring your music library onto the device using USB File Transfer (MTP). If your device is not configured for this, the option can be enabled in `System -> Developer Options -> Default USB Configuration -> File Transfer / Android Auto`. `Developer Options` can be unlocked by going to `About phone -> Build number` and pressing the option several times.
 - Below Android 10, you may be able to force the device to rescan the music library. Auxio does not support this as it no longer works on new Android versions, but legacy music players like [Vinyl Music Player](https://github.com/AdrienPoupa/VinylMusicPlayer) should theoretically support it.
-- If none of these work, it's likely that your OEM manufacturer has completely broken or disabled the media database. Nothing can be done to fix this. This is exceedingly common with Samsung, Huawei, Xiaomi, and Oppo devices in particular, as it is meant to force you to use the OEM music app.
+- If none of these work, it's likely that your OEM manufacturer has completely broken or disabled the media database. Nothing can be done to fix this. This is exceedingly common with Samsung, Huawei, Xiaomi, and Oppo devices in particular.
 
 #### Slow music loading
 
