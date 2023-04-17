@@ -41,7 +41,7 @@ This implies that your artist tags are configured incorrectly, either through po
 
 #### Several duplicate albums with different artists
 
-This is likely caused by incorrect artist tagging. When grouping albums from songs, Auxio treats Songs with the same album name, but different artist names, as belonging to different albums. To fix this, you can leverage the "Album Artist" tag to create consistent artist naming for all songs in an album, while still using different artist values individually. More info can be found More info can be found More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#albums) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists).
+This is likely caused by incorrect artist tagging. When grouping albums from songs, Auxio treats songs with the same album name, but different artist names, as belonging to different albums. If this did not occur, two albums of the same name from different artists would be treated as the same album, which is unpleasant. To fix this, you can leverage the "Album Artist" tag to create consistent artist naming for all songs in an album, while still using different artist values individually. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#albums) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists).
 
 #### Several duplicate artist entries instead of one artist entry
 
