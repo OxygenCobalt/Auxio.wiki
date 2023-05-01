@@ -54,6 +54,6 @@ I don't get use from listening to music faster or slower.
 
 Crossfading actually is [impossible](https://github.com/google/ExoPlayer/issues/3438) with ExoPlayer as it currently stands, as it completely breaks the timeline model (Where does one song end and another start?).
 
-#### Last Added and Play Counts
+#### "Last Added" and "Most Played" playlists
 
-I don't get use from seeing previously added items (I usually know what I've just added), nor do I care for play counts.
+I don't get use from seeing previously added items (I usually know what I've just added), nor do I care for play counts. You can sort by date added, however.
