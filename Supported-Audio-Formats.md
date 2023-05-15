@@ -1,5 +1,7 @@
 This page provides the current state of audio format support in Auxio.
 
+## Supported Audio Formats
+
 | Format | Playable | Metadata | Notes |
 |--------|---------- |--------------------|-------|
 | AIFF | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361) |
@@ -18,7 +20,7 @@ This page provides the current state of audio format support in Auxio.
 | WAV | Yes | ID3v2 | |
 | WAVPack | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361) |
 
-#### Supported ReplayGain Tags
+## Supported ReplayGain Tags
 - `TXXX:replaygain_*_gain`: ID3v2 ReplayGain adjustments, formatted as `(+/-) (Decibel Adjustment) dB`.
 - `replaygain_*_gain`: Vorbis ReplayGain comments, formatted as `(+/-) (Decibel Adjustment) dB`.
 - `----:replaygain_*_gain`: MP4 ReplayGain atoms, formatted as `(+/-) (Decibel Adjustment) dB`.
