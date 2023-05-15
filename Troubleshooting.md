@@ -49,10 +49,12 @@ This occurs if you only partially tag your library with MusicBrainz Artist IDs. 
 
 #### Bit-rate of "32 kbps" on variable-bitrate MP3 files
 
-Android's media extractor (which Auxio currently relies on) does not have good support for extracting bitrate from VBR MP3 files. Future ExoPlayer patches may partially alleviate this.
+Android's media extractor (which Auxio currently relies on) does not have good support for extracting bitrate from VBR MP3 files. Future ExoPlayer patches may partially alleviate this, which is being partially tracked [here](https://github.com/OxygenCobalt/Auxio/issues/322).
 
-#### Unexpected Chinese/Japenese/Korean Characters Appearing in Song Titles
+#### Unexpected Chinese/Japenese/Korean Characters appearing in song titles
 
 This implies some kind of encoding issue in your files. Please [create an issue](https://github.com/OxygenCobalt/Auxio/issues) and attach a sample file if possible.
 
-#### Incorrect Cover Art 
+#### Incorrect cover art being shown
+
+By default, Auxio relies on the android cover art database, which does not support certain formats and cover art configurations. To ensure that this is not a bug with the OS, go to Settings -> Content and set "Album covers" to "High quality". **This will not fix the issue if you used directory-based cover art. That is tracked [here](https://github.com/OxygenCobalt/Auxio/issues/104).**
