@@ -1,6 +1,6 @@
 This page provides the current state of audio format support in Auxio.
 
-## Supported Audio Formats
+## Codecs and Containers
 
 | Format | Playable | Metadata | Notes |
 |--------|---------- |--------------------|-------|
@@ -17,7 +17,7 @@ This page provides the current state of audio format support in Auxio.
 | MP4/M4A | Containing supported formats | MP4 Atoms | See AAC |
 | Opus | In container | In container | `opus` file extension will not be recognized below Android 10 ([More](https://github.com/OxygenCobalt/Auxio/issues/259)) |
 | Vorbis | In container | In container | |
-| WAV | Yes | ID3v2 | |
+| WAV | Yes | ID3 | |
 | WAVPack | No | No | [More](https://github.com/OxygenCobalt/Auxio/issues/361) |
 
 ## Supported ReplayGain Tags
