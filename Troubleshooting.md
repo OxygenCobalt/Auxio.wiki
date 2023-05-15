@@ -58,3 +58,7 @@ This implies some kind of encoding issue in your files. Please [create an issue]
 #### Incorrect cover art being shown
 
 By default, Auxio relies on the android cover art database, which does not support certain formats and cover art configurations. To ensure that this is not a bug with the OS, go to `Settings -> Content` and set `Album covers` to "High quality". **This will not fix the issue if you used directory-based cover art. That is tracked [here](https://github.com/OxygenCobalt/Auxio/issues/104).**
+
+#### Cannot select folders like "Downloads" in "Music directories"
+
+This is a restriction made by the android file picker from Android 11 onwards. There is no way to work around this while maintaining compatibility with "scoped storage" restrictions.
