@@ -27,6 +27,18 @@ There are a few notable edge cases with the artist system:
 - "Collaborator" artists may be created from individual-song artist credits that may be linked to just a single song and album. If these are not desired, enabling "Hide Collaborators" in settings will hide them from the library, albeit not elsewhere in the app.
 - "Wildcard" artists can be created if they were solely linked to album instances, such as "Various Artists". These artists contain no songs, and thus functionality in these artists will be reduced.
 
+#### Tagging
+
+[MusicBrainz Picard](https://picard.musicbrainz.org/) is the current recommended way to tag artist information in a way that Auxio works best with. However, it will not write native multi-value information by default unless the following script is added:
+
+```
+$setmulti(artist,%artists%)
+$setmulti(albumartist,%_albumartists%)
+$setmulti(artistsort,%_artists_sort%)
+$setmulti(albumartistsort,%_albumartists_sort%)
+$setmulti(albumartists,%_albumartists%)
+```
+
 #### Examples
 
 - The song [Saku](https://musicbrainz.org/recording/a755fcea-9721-4286-b1b4-1611e04fdc58) by Bicep and Clara La San is part of an album primarily created by Bicep, but has vocals from Clara La San. The artists of this song can be properly represented by setting the **artist** tag to Bicep and Clara La San, and then setting the **album artist** tag to just Bicep. This will result in a song called Saku that will be displayed with the artists "Bicep, Clara La San", that is part of an album whose artist is solely "Bicep".
