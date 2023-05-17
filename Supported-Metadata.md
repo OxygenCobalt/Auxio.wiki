@@ -27,3 +27,7 @@ This page provides the current state of metadata support in Auxio. If multiple t
 - `----:desc` - MP4 `----` atom with specified description
 - **Android** - Supported through Android System Media Framework, may have issues
 - **No** - No support 
+
+## Recommended Taggers
+
+It's currently recommended to use [MusicBrainz Picard](https://picard.musicbrainz.org/) to tag artist information in a way that Auxio works best with. It will automatically fetch multi-value information and apply it to supported tags with the native format. [beets](https://beets.io) is also usable, but only if the in-progress [multi-artist](https://github.com/jmbannon/beets/tree/j/multi) branch is used.
