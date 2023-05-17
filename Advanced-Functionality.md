@@ -103,7 +103,3 @@ Auxio's search functionality is designed to be somewhat "fuzzier" than other imp
 - The *normalized* name of an item. This changes any international characters into a latinized counterpart. This allows one to search for an item without having to specifically type in a particular character (ex. "Sigur Ros" matching with "Sigur Rós")
 - The sort name of an item. This information may be latinized, giving it a similar purpose to the normalized name, albeit more powerful since information in different scripts (ex. Japanese) can now be matched to a latinized query.
 - The file name of an item. This is an exception carved out for libraries that are not very well-tagged and are still primarily based around file names. 
-
-### Recommended Taggers
-
-It's currently recommended to use [MusicBrainz Picard](https://picard.musicbrainz.org/) to tag artist information in a way that Auxio works best with. It will automatically fetch multi-artist information and apply it to fields like `ARTISTS`. [beets](https://beets.io) is also usable, but only if the in-progress [multi-artist](https://github.com/jmbannon/beets/tree/j/multi) branch is used.
