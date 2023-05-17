@@ -1,16 +1,14 @@
 This page goes into detail about Auxio's more advanced functionality, especially regarding metadata.
 
-## Grouping Music
-
-### Albums
+## Albums
 
 Albums are grouped from songs that share the same [MusicBrainz Release Group ID](https://musicbrainz.org/doc/MusicBrainz_Identifier), or the same lowercase album name. The album instance itself will inherit one of the release types from it's constituent songs, and the earliest date from the constituent songs.
 
-### Artists
+## Artists
 
 Auxio's artist system differs from other music players. Vaguely inspired by Spotify, it attempts to unify album artist and artist information into a single list, instead of two disjoint lists for artists and album artists. The following is a simplified explanation of how Auxio attempts to achieve such. If you want more technical information, you can read the [original multi-artist thread](https://github.com/OxygenCobalt/Auxio/issues/195) where the system was formulated.
 
-#### Artist and Album Artist tag use
+### Artist and Album Artist tag use
 
 The music loader actually gives different priority to artist and album artist tags depending on the context:
 - In Songs, the **artist** tag is used first, falling back to album artist. This allows specific song collaborators to be linked to a particular song and remain shown in the user interface, even if an album artist tag is used elsewhere.
@@ -18,28 +16,24 @@ The music loader actually gives different priority to artist and album artist ta
 
 Note that in ID3v2, Auxio will prioritizes non-standard tags like `ARTISTS` over standard frames like `TPE1`, as the former is most likely to contain parsable collaborators (ex. `Parannoul;Asian Glow`) rather than separated collaborators (ex. `Parannoul & Asian Glow`). 
 
-#### Arrangement
+### Arrangement
 
 In the grouping process, Songs and Albums are simultaneously grouped into artist instances, without any differentiation on *where* the artist information was retrieved from. For example, one Song might have gotten artist information from the **artist** tag, while another Song might have gotten it's artist information from the **album artist** tag. Artist information is compared on the basis of it's [MusicBrainz ID](https://musicbrainz.org/doc/MusicBrainz_Identifier) first, and then it's lowercase name.
 
-#### Edge cases
+### Edge cases
 
 There are a few notable edge cases with the artist system:
 - Artist entries are free to link themselves to an album if one of their songs come from it, but that doesn't mean the album will be linked to the artist. 
 - "Collaborator" artists may be created from individual-song artist credits that may be linked to just a single song and album. If these are not desired, enabling "Hide Collaborators" in settings will hide them from the library, albeit not elsewhere in the app.
 - "Wildcard" artists can be created if they were solely linked to album instances, such as "Various Artists". These artists contain no songs, and thus functionality in these artists will be reduced.
 
-#### Automatic Tagging
-
-It's currently recommended to use [MusicBrainz Picard](https://picard.musicbrainz.org/) to tag artist information in a way that Auxio works best with. It will automatically fetch multi-artist information and apply it to fields like `ARTISTS`. [beets](https://beets.io) is also usable, but only if the in-progress [multi-artist](https://github.com/jmbannon/beets/tree/j/multi) branch is used.
-
-#### Manual Tagging Examples
+### 
 
 - The song [Saku](https://musicbrainz.org/recording/a755fcea-9721-4286-b1b4-1611e04fdc58) by Bicep and Clara La San is part of an album primarily created by Bicep, but has vocals from Clara La San. The artists of this song can be properly represented by setting the **artist** tag to Bicep and Clara La San, and then setting the **album artist** tag to just Bicep. This will result in a song called Saku that will be displayed with the artists "Bicep, Clara La San", that is part of an album whose artist is solely "Bicep".
 - The album [Orchestra of Bubbles](https://musicbrainz.org/release/54d97e69-69cb-4d83-923b-adcb5179d2b9) by Apparat and Ellen Alien is an album primarily created through the collaboration of both artists, and with individual songs that are also collaborations. Here, both the **artist** and **album artist** tags can be set to Apparat and Ellen Allien, which will result in individual songs that are linked to both artists, part of an album that is also linked to both artists.
 - The compilation [XL Recordings: Pay Close Attention](https://musicbrainz.org/release-group/4e8684ee-a010-4976-9949-7c5e0bb99ffd) has works from a variety of artists in them, without any one artist that has contributed to the whole compilation. Here, each song can set their **artist** tags to the artists that are specifically credited to it while setting the **album artist** to "Various Artists". This will result in individual songs credited to their respective artists, part of an album that is not credited to every artist, but rather a single "Various Artists" entry.
 
-### Genres
+## Genres
 
 Genres are grouped from songs with the same lowercase genre names. Since multiple genres are allowed in Auxio, one song can be linked to several genres at once. Numeric genres are converted in accordance with the [ID3v2.3 specification](https://id3.org/id3v2.3.0#TCON), which accepts numeric values like `93` but also more complicated values. The current numeric genre mapping can be seen [here](https://github.com/OxygenCobalt/Auxio/blob/195ea074caaec80f1a79b01b1efba7557ccccf88/app/src/main/java/org/oxycblt/auxio/music/extractor/ParsingUtil.kt#L248).
 
@@ -74,6 +68,10 @@ These are non-standard dates where the year value is deliberately overloaded to 
 #### Original Dates
 These are dates that signify when the original work was created in the context of a remix or cover. These are always preferred over other types of dates, as they tend to provide more accurate information. The structure of these tags are either Basic Dates or Timestamp Dates spending on the metadata format.
 
+## Track & Disc Numbers
+
+Auxio accepts standalone track/disc numbers, numbers with totals, and disc numbers with subtitles. Note that Auxio will ignore track & disc numbers that are zero **unless** there is a non-zero total value. This allows intentional tagging of zero values, if desired.
+
 ## MusicBrainz IDs
 
 A common issue with large music libraries is an inability to separate different items that have the same name. [MusicBrainz Identifiers](https://musicbrainz.org/doc/MusicBrainz_Identifier) are used by Auxio in order to accomplish this task. For example, one can set different MusicBrainz Artist IDs for two artists with the same name in order to have the artists grouped as separate entries.
@@ -105,3 +103,7 @@ Auxio's search functionality is designed to be somewhat "fuzzier" than other imp
 - The *normalized* name of an item. This changes any international characters into a latinized counterpart. This allows one to search for an item without having to specifically type in a particular character (ex. "Sigur Ros" matching with "Sigur Rós")
 - The sort name of an item. This information may be latinized, giving it a similar purpose to the normalized name, albeit more powerful since information in different scripts (ex. Japanese) can now be matched to a latinized query.
 - The file name of an item. This is an exception carved out for libraries that are not very well-tagged and are still primarily based around file names. 
+
+### Recommended Taggers
+
+It's currently recommended to use [MusicBrainz Picard](https://picard.musicbrainz.org/) to tag artist information in a way that Auxio works best with. It will automatically fetch multi-artist information and apply it to fields like `ARTISTS`. [beets](https://beets.io) is also usable, but only if the in-progress [multi-artist](https://github.com/jmbannon/beets/tree/j/multi) branch is used.
