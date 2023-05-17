@@ -15,8 +15,8 @@ This page provides the current state of metadata support in Auxio. If multiple t
 | Multi-value support | With NUL terminators | With separators | With separators | With separators | With multiple comments of same name | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#multi-value-tags) |
 | Release Type | `TXXX:MusicBrainz Album Type`, `GRP1` (iTunes) | `TXXX:MusicBrainz Album Type`, `GRP1` (iTunes) | No | `----:MusicBrainz Album Type` | `RELEASETYPE` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#release-types) |
 | Sort Album | `TSOA` | No | No | `soal` | `ALBUMSORT` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#sort-tags) |
-| Sort Album Artist | `TSO2` (iTunes), `TXXX:ALBUMARTISTS_SORT` | No | No |  `soaa` | `ALBUMARTISTSORT`, `ALBUMARTISTS_SORT` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#sort-tags) |
-| Sort Artist | `TSOP`, `TXXX:ARTISTS_SORT` | No | No | `soar` | `ARTISTSORT`, `ARTISTS_SORT` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#sort-tags) |
+| Sort Album Artist | `TXXX:ALBUMARTISTS_SORT`, `TSO2` (iTunes) | No | No |  `soaa` | `ALBUMARTISTSORT`, `ALBUMARTISTS_SORT` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#sort-tags) |
+| Sort Artist | `TXXX:ARTISTS_SORT`, `TSOP` | No | No | `soar` | `ARTISTSORT`, `ARTISTS_SORT` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#sort-tags) |
 | Sort Title | `TSOT` | No | No | `sonm` | `TITLESORT` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#sort-tags) |
 | Track | `TRCK` | `TRCK` | Android | `trkn` | `TRACKNUMBER` | Totals are ignored. |
 | Title | `TIT2` | `TIT2` | Android | `nam` | `TITLE` | |
