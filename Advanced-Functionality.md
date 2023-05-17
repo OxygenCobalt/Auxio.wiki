@@ -56,7 +56,7 @@ Multi-value tags that delimit several values with a special character like "&" o
 #### Combined multi-value tags
 Some groups of multi-value tags are combined into single pieces of information to be used in more complex library data. For example, the values for the **Artist**, **Sort artist**, and **Artist MusicBrainz ID** tags are combined into artist entries based on each triplet of values. If the values of these tag groups are not in the same order, unexpected behavior may occur.
 
-**Warning:** The [beets](https://github.com/beetbox/beets) tool does not follow this rule when creating artist information, as it will write a single MBID field even alongside multiple artist fields.
+**Warning:** The [beets](https://github.com/beetbox/beets) tool by default not follow this rule when creating artist information, as it will write a single MBID field even alongside multiple artist fields. As stated prior, use the [multi-artist fork](https://github.com/jmbannon/beets/tree/j/multi) to resolve this issue.
 
 ## Dates
 
