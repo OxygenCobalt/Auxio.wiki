@@ -7,7 +7,7 @@ Auxio is Free Software: You can use, study share and improve it at your will. Sp
 | Library Name                                        | Author(s)                                    | Purpose         | License    |
 |-----------------------------------------------------|----------------------------------------------|-----------------|------------|
 | [androidx](https://github.com/androidx/androidx)    | [Google](https://github.com/google)          | App Development | Apache-2.0 |
-| [ExoPlayer](https://github.com/google/ExoPlayer)    | [Google](https://github.com/google)          | Music Playback  | Apache-2.0 |
+| [media3](https://github.com/androidx/media)    | [Google](https://github.com/google)          | Music Playback  | Apache-2.0 |
 | [Coil](https://github.com/coil-kt/coil)             | [Square](https://github.com/coil-kt)         | Image Loading   | Apache-2.0 |
 | [Spotless](https://github.com/diffplug/spotless)    | [DiffPlug](https://github.com/diffplug)      | Formatting      | Apache-2.0 |
 | [ktfmt](https://github.com/facebookincubator/ktfmt) | [Meta](https://github.com/facebookincubator) | Formatting      | Apache-2.0 |
