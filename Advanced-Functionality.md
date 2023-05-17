@@ -41,7 +41,7 @@ It's currently recommended to use [MusicBrainz Picard](https://picard.musicbrain
 
 ### Genres
 
-Genres are grouped from songs with the same lowercase genre names. Since multiple genres are allowed in Auxio, one song can be linked to several genres at once. Note that any numeric genres (ex. 53 or 93) are converted to their named representations.
+Genres are grouped from songs with the same lowercase genre names. Since multiple genres are allowed in Auxio, one song can be linked to several genres at once. Numeric genres are converted in accordance with the [ID3v2.3 specification](https://id3.org/id3v2.3.0#TCON), which accepts numeric values like `93` but also more complicated values.
 
 ## Multi-value Tags
 
@@ -63,7 +63,7 @@ Some groups of multi-value tags are combined into single pieces of information t
 Auxio has support for extended data information, allowing more accurate date information about Songs and Albums. When possible, the app will try to sort by these more accurate dates. Most dates are shown in the UI was a plain year value, but if the date is more precise, a month value will also be shown (ex. Dec 2022). Date information can largely be separated into the following categories.
 
 #### Basic Dates
-These are dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`, but also includes formats like ID3v2.3 that allow more date precision through non-timestamp formats.
+These are dates that are not based on a standardized timestamp. This encompasses primarily "year" tags formatted as `yyyy`. ID3v2.3 allow additional date precision through `TDAT`, which is formatted as `mmdd` for months and days respectively, and `TIME`, formatted as `hhmm` for hours and minutes.
 
 #### Timestamp Dates
 These are dates that contain a precise timestamp instead of just a year value. Auxio uses the ID3v2.4 subset of ISO-8601 for these tags. These timestamps are usually formatted as `yyyy-mm-dd*hh-mm-ss`, with variable precision being allowed (for example, `yyyy-mm`).
