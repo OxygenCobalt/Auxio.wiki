@@ -7,7 +7,7 @@ This page provides the current state of metadata support in Auxio. If multiple t
 | Artist | `TXXX:ARTISTS`, `TPE1` | `TPE1` | Android | `ART` | `ARTIST`, `ARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
 | Date | `TDOR`, `TDRC`, `TDRL` | (`TORY`, `TYER`) + `TDAT` + `TIME` | Android | `day` | `ORIGINALDATE`, `DATE`, `YEAR` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#dates) |
 | Disc | `TPOS` | `TPOS` | No | `disk` | `DISCNUMBER` | Totals are ignored |
-| Genre | `TCON` (Named) | `TCON` | Android (Numbered) | `gen` (Named) | `GENRE` (Named) | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#genres) |
+| Genre | `TCON` | `TCON` | Android | `gen` | `GENRE` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#genres) |
 | MusicBrainz Artist ID | `TXXX:MusicBrainz Artist Id` | `TXXX:MusicBrainz Artist Id` | No | `----:MusicBrainz Artist Id` | `MUSICBRAINZ_ARTISTID` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#musicbrainz-ids) |
 | MusicBrainz Album Artist ID | `TXXX:MusicBrainz Album Artist Id` | `TXXX:MusicBrainz Album Artist Id` | No | `----:MusicBrainz Album Artist Id` | `MUSICBRAINZ_ALBUMARTISTID` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#musicbrainz-ids) |
 | MusicBrainz Album ID | `TXXX:MusicBrainz Release Group Id` | `TXXX:MusicBrainz Release Group Id` | No | `----:MusicBrainz Release Group Id` | `MUSICBRAINZ_RELEASEGROUPID` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#musicbrainz-ids) |
