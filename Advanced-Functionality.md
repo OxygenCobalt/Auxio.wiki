@@ -16,6 +16,8 @@ The music loader actually gives different priority to artist and album artist ta
 - In Songs, the **artist** tag is used first, falling back to album artist. This allows specific song collaborators to be linked to a particular song and remain shown in the user interface, even if an album artist tag is used elsewhere.
 - In Albums, the **album artist** tag is used first, falling back to artist. This allows albums with a large variety of collaborators to be linked to only specific collaborators that contributed to the majority of the work.
 
+Note that in ID3v2, Auxio will prioritizes non-standard tags like `ARTISTS` over standard frames like `TPE1`, as the former is most likely to contain parsable collaborators (ex. `Parannoul;Asian Glow`) rather than separated collaborators (ex. `Parannoul & Asian Glow`). 
+
 #### Arrangement
 
 In the grouping process, Songs and Albums are simultaneously grouped into artist instances, without any differentiation on *where* the artist information was retrieved from. For example, one Song might have gotten artist information from the **artist** tag, while another Song might have gotten it's artist information from the **album artist** tag. Artist information is compared on the basis of it's [MusicBrainz ID](https://musicbrainz.org/doc/MusicBrainz_Identifier) first, and then it's lowercase name.
@@ -27,19 +29,11 @@ There are a few notable edge cases with the artist system:
 - "Collaborator" artists may be created from individual-song artist credits that may be linked to just a single song and album. If these are not desired, enabling "Hide Collaborators" in settings will hide them from the library, albeit not elsewhere in the app.
 - "Wildcard" artists can be created if they were solely linked to album instances, such as "Various Artists". These artists contain no songs, and thus functionality in these artists will be reduced.
 
-#### Tagging
+#### Automatic Tagging
 
-[MusicBrainz Picard](https://picard.musicbrainz.org/) is the current recommended way to tag artist information in a way that Auxio works best with. However, it will not write native multi-value information by default unless the following script is added:
+It's currently recommended to use [MusicBrainz Picard](https://picard.musicbrainz.org/) to tag artist information in a way that Auxio works best with. It will automatically fetch multi-artist information and apply it to fields like `ARTISTS`. [beets](https://beets.io) is also usable, but only if the in-progress [multi-artist](https://github.com/jmbannon/beets/tree/j/multi) branch is used.
 
-```
-$setmulti(artist,%artists%)
-$setmulti(albumartist,%_albumartists%)
-$setmulti(artistsort,%_artists_sort%)
-$setmulti(albumartistsort,%_albumartists_sort%)
-$setmulti(albumartists,%_albumartists%)
-```
-
-#### Examples
+#### Manual Tagging Examples
 
 - The song [Saku](https://musicbrainz.org/recording/a755fcea-9721-4286-b1b4-1611e04fdc58) by Bicep and Clara La San is part of an album primarily created by Bicep, but has vocals from Clara La San. The artists of this song can be properly represented by setting the **artist** tag to Bicep and Clara La San, and then setting the **album artist** tag to just Bicep. This will result in a song called Saku that will be displayed with the artists "Bicep, Clara La San", that is part of an album whose artist is solely "Bicep".
 - The album [Orchestra of Bubbles](https://musicbrainz.org/release/54d97e69-69cb-4d83-923b-adcb5179d2b9) by Apparat and Ellen Alien is an album primarily created through the collaboration of both artists, and with individual songs that are also collaborations. Here, both the **artist** and **album artist** tags can be set to Apparat and Ellen Allien, which will result in individual songs that are linked to both artists, part of an album that is also linked to both artists.
