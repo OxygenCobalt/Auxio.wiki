@@ -1,11 +1,11 @@
-This page provides the current state of metadata support in Auxio.
+This page provides the current state of metadata support in Auxio. If multiple tags are used, they are ordered by priority given in-app.
 
 | Metadata | ID3v2.4 | ID3v2.3 | ID3v1 | MP4 / M4A | Vorbis Comments | Notes |
 |----------|---------|---------|------ |-----------|-----------------|-------|
 | Album | `TALB` | `TALB` | Android | `alb` | `ALBUM` |[More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#albums) |
-| Album Artist | `TPE2`, `TXXX:ALBUMARTISTS` | `TPE2` | No | `aART` | `ALBUMARTIST`, `ALBUMARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
-| Artist | `TPE1`, `TXXX:ARTISTS` | `TPE1` | Android | `ART` | `ARTIST`, `ARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
-| Basic Date | No |`TORY` / `TYER` ([Format](https://id3.org/id3v2.3.0#TYER)) + `TDAT` ([Format](https://id3.org/id3v2.3.0#TDAT)) + `TIME` ([Format](https://id3.org/id3v2.3.0#TIME)) | Android | `day` | `YEAR` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#dates) |
+| Album Artist | `TXXX:ALBUMARTISTS`, `TPE2` | `TPE2` | No | `aART` | `ALBUMARTIST`, `ALBUMARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
+| Artist | `TXXX:ARTISTS`, `TPE1` | `TPE1` | Android | `ART` | `ARTIST`, `ARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
+| Date | `TDOR`, `TDRC`, `TDRL` | (`TORY`, `TYER`) + `TDAT` + `TIME` | Android | `day` | `ORIGINALDATE`, `DATE`, `YEAR` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#dates) |
 | Disc | `TPOS` | `TPOS` | No | `disk` | `DISCNUMBER` | Totals are ignored |
 | Timestamp Date | `TDOR`, `TDRC`, `TDRL` | No | No | `ORIGINALDATE`, `DATE` | No | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#dates) |
 | Genre | `TCON` (Named) | `TCON` ([Format](https://id3.org/id3v2.3.0#TCON)) | Android (Numbered) | `gen` (Named) | `GENRE` (Named) | Multiple values allowed. [ID3 Numbered Genre Mapping](https://github.com/OxygenCobalt/Auxio/blob/195ea074caaec80f1a79b01b1efba7557ccccf88/app/src/main/java/org/oxycblt/auxio/music/extractor/ParsingUtil.kt#L248) |
@@ -14,7 +14,6 @@ This page provides the current state of metadata support in Auxio.
 | MusicBrainz Album ID | `TXXX:MusicBrainz Release Group Id` | `TXXX:MusicBrainz Release Group Id` | No | `----:MusicBrainz Release Group Id` | `MUSICBRAINZ_RELEASEGROUPID` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#musicbrainz-ids) |
 | MusicBrainz Track ID | `TXXX:MusicBrainz Release Track Id` | `TXXX:MusicBrainz Release Track Id` | No | `----:MusicBrainz Release Track Id` | `MUSICBRAINZ_RELEASETRACKID` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#musicbrainz-ids) |
 | Multi-value support | With NUL terminators | With separators | With separators | With separators | With multiple comments of same name | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#multi-value-tags) |
-| Original Date | `TDOR` (Timestamp) | `TORY` (`yyyy`), `TDAT` (`mmdd`), `TIME` (`hhmm`) | No | No | `ORIGINALDATE` (Timestamp) | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#dates) |
 | Release Type | `TXXX:MusicBrainz Album Type`, `GRP1` (iTunes) | `TXXX:MusicBrainz Album Type`, `GRP1` (iTunes) | No | `----:MusicBrainz Album Type` | `RELEASETYPE` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#release-types) |
 | Sort Album | `TSOA` | No | No | `soal` | `ALBUMSORT` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#sort-tags) |
 | Sort Album Artist | `TSO2` (iTunes), `TXXX:ALBUMARTISTS_SORT` | No | No |  `soaa` | `ALBUMARTISTSORT`, `ALBUMARTISTS_SORT` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#sort-tags) |
