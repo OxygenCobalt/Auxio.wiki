@@ -41,7 +41,7 @@ It's currently recommended to use [MusicBrainz Picard](https://picard.musicbrain
 
 ### Genres
 
-Genres are grouped from songs with the same lowercase genre names. Since multiple genres are allowed in Auxio, one song can be linked to several genres at once. Numeric genres are converted in accordance with the [ID3v2.3 specification](https://id3.org/id3v2.3.0#TCON), which accepts numeric values like `93` but also more complicated values.
+Genres are grouped from songs with the same lowercase genre names. Since multiple genres are allowed in Auxio, one song can be linked to several genres at once. Numeric genres are converted in accordance with the [ID3v2.3 specification](https://id3.org/id3v2.3.0#TCON), which accepts numeric values like `93` but also more complicated values. The current numeric genre mapping can be seen [here](https://github.com/OxygenCobalt/Auxio/blob/195ea074caaec80f1a79b01b1efba7557ccccf88/app/src/main/java/org/oxycblt/auxio/music/extractor/ParsingUtil.kt#L248).
 
 ## Multi-value Tags
 
