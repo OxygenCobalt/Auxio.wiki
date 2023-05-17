@@ -27,7 +27,7 @@ There are a few notable edge cases with the artist system:
 - "Collaborator" artists may be created from individual-song artist credits that may be linked to just a single song and album. If these are not desired, enabling "Hide Collaborators" in settings will hide them from the library, albeit not elsewhere in the app.
 - "Wildcard" artists can be created if they were solely linked to album instances, such as "Various Artists". These artists contain no songs, and thus functionality in these artists will be reduced.
 
-### 
+### Examples
 
 - The song [Saku](https://musicbrainz.org/recording/a755fcea-9721-4286-b1b4-1611e04fdc58) by Bicep and Clara La San is part of an album primarily created by Bicep, but has vocals from Clara La San. The artists of this song can be properly represented by setting the **artist** tag to Bicep and Clara La San, and then setting the **album artist** tag to just Bicep. This will result in a song called Saku that will be displayed with the artists "Bicep, Clara La San", that is part of an album whose artist is solely "Bicep".
 - The album [Orchestra of Bubbles](https://musicbrainz.org/release/54d97e69-69cb-4d83-923b-adcb5179d2b9) by Apparat and Ellen Alien is an album primarily created through the collaboration of both artists, and with individual songs that are also collaborations. Here, both the **artist** and **album artist** tags can be set to Apparat and Ellen Allien, which will result in individual songs that are linked to both artists, part of an album that is also linked to both artists.
@@ -50,7 +50,7 @@ Multi-value tags that delimit several values with a special character like "&" o
 #### Combined multi-value tags
 Some groups of multi-value tags are combined into single pieces of information to be used in more complex library data. For example, the values for the **Artist**, **Sort artist**, and **Artist MusicBrainz ID** tags are combined into artist entries based on each triplet of values. If the values of these tag groups are not in the same order, unexpected behavior may occur.
 
-**Warning:** The [beets](https://github.com/beetbox/beets) tool by default not follow this rule when creating artist information, as it will write a single MBID field even alongside multiple artist fields. As stated prior, use the [multi-artist fork](https://github.com/jmbannon/beets/tree/j/multi) to resolve this issue.
+**Warning:** The [beets](https://github.com/beetbox/beets) tool by default not follow this rule when creating artist information, as it will write a single MBID field even alongside multiple artist fields. Use the [multi-artist fork](https://github.com/jmbannon/beets/tree/j/multi) to resolve this issue.
 
 ## Dates
 
