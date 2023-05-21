@@ -62,3 +62,7 @@ By default, Auxio relies on the android cover art database, which does not suppo
 #### Cannot select folders like "Downloads" in "Music directories"
 
 This is a restriction made by the android file picker from Android 11 onwards. There is no way to work around this while maintaining compatibility with "scoped storage" restrictions.
+
+#### Auxio isn't extracting any tags from my files, even though they are present
+
+Extremely large album covers (3000x3000 pixels) often cause OOM errors that cause all metadata parsers that Auxio relies on to fail. It's highly recommended to not exceed more than 1500x1500 album cover sizes to prevent this. 
