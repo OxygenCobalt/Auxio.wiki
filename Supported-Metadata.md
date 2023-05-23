@@ -5,6 +5,7 @@ This page provides the current state of metadata support in Auxio. If multiple t
 | Album | `TALB` | `TALB` | Android | `alb` | `ALBUM` |[More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#albums) |
 | Album Artist | `TXXX:ALBUMARTISTS`, `TPE2` | `TPE2` | No | `aART` | `ALBUMARTIST`, `ALBUMARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
 | Artist | `TXXX:ARTISTS`, `TPE1` | `TPE1` | Android | `ART` | `ARTIST`, `ARTISTS` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists) |
+| Compilation | `TCMP`, `TXXX:COMPILATION`, `TXXX:ITUNESCOMPILATION` | `TCMP`, `TXXX:COMPILATION`, `TXXX:ITUNESCOMPILATION` | No | `----:COMPILATION`, `----:ITUNESCOMPILATION` | `COMPILATION`, `ITUNESCOMPILATION` | Maps to compilation release type and "Various Artists" album artist. |
 | Date | `TDOR`, `TDRC`, `TDRL` | (`TORY`, `TYER`) + `TDAT` + `TIME` | Android | `day` | `ORIGINALDATE`, `DATE`, `YEAR` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#dates) |
 | Disc | `TPOS` + `TSST` | `TPOS` + `TSST` | No | `disk` | `DISCNUMBER` + `DISCSUBTITLE` | [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#track--disc-numbers) |
 | Genre | `TCON` | `TCON` | Android | `gen` | `GENRE` | Multiple values allowed. [More](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#genres) |
