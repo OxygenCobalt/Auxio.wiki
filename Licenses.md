@@ -13,7 +13,7 @@ Auxio is Free Software: You can use, study share and improve it at your will. Sp
 | [ktfmt](https://github.com/facebookincubator/ktfmt) | [Meta](https://github.com/facebookincubator) | Formatting      | Apache-2.0 |
 | [LeakCanary](https://github.com/square/leakcanary)  | [Square](https://github.com/coil-kt)         | App Development | Apache-2.0 |
 
-## Code sources
+## Major code sources
 
 | Library Name                                                | Author(s)                                | License    |
 |-----------------------------------------------------------------------|------------------------------------------|------------|
