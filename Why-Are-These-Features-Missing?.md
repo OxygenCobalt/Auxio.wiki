@@ -1,7 +1,7 @@
 One of the reasons I built Auxio was out of frustration with other FOSS android music players, which had too many features, frustrating UI/UX flaws, or both. Thus, I ([OxygenCobalt](https://github.com/OxygenCobalt)) am incredibly apprehensive towards certain functionality that I consider to be far too detrimental to the app experience to be implemented.
 
 As a result, I only tend to work on features that:
-1. Benefit *my* use.
+1. Benefit everyone's use, which *includes myself*.
 2. Are in line with Auxio's purpose as a **music player**.
 3. Will not be an unstable technical nightmare if implemented.
 
