@@ -24,7 +24,7 @@ I would personally recommend [Beets](https://beets.io/), [Picard](https://picard
 
 #### Last.fm scrobbling / Internet metadata
 
-Not only do I not get any use from scrobbling, last.fm is a non-free network service that I do not want this app to connect to in the first place. In general, I will not implement any connectivity features unless Auxio becomes a music streaming client, which is unlikely as it stands.
+Not only do I not get any use from scrobbling, last.fm is a non-free network service that I do not want this app to connect to in the first place. In general, I don't want to implement any connectivity features unless Auxio becomes a music streaming client, which is unlikely as it stands.
 
 #### Folder View / Path name options
 
@@ -32,7 +32,7 @@ Similarly to the Tag Editor, this is not implemented due to the needs of a folde
 
 #### Song deletion
 
-Google hates the file-system. Ever since Android 10 trying to do something as basic as delete a file has grown so exponentially complicated and bug-filled that it's more or less impossible to implement in a sane manner. Use a file manager. [Material Files](https://github.com/zhanghai/materialfiles) is quite nice.
+Ever since Android 10 trying to do something as basic as delete a file has grown so exponentially complicated and bug-filled that it's more or less impossible to implement in a sane manner. I'd recommend using a file manager like [Material Files](https://github.com/zhanghai/materialfiles).
 
 #### "For You" page
 
@@ -44,16 +44,15 @@ Again, the needs of an Equalizer and the needs of Auxio are too different to com
 
 #### Sleep Timer
 
-I don't listen to music when I go to sleep, I listen to [Noice](https://github.com/trynoice/android-app). I don't get use from this.
+I don't listen to music when I go to sleep, I listen to [Noice](https://github.com/trynoice/android-app).
 
 #### Playback speed
 
-I don't get use from listening to music faster or slower.
+Auxio is not really equipped to play audiobooks and podcasts, and I don't want to add features that accommodate such, given that it would distract from the app's purpose as a music player.
 
 #### Crossfading
 
 Crossfading actually is [impossible](https://github.com/google/ExoPlayer/issues/3438) with ExoPlayer as it currently stands, as it completely breaks the timeline model (Where does one song end and another start?).
 
 #### "Last Added" and "Most Played" playlists
-
-I don't get use from seeing previously added items (I usually know what I've just added), nor do I care for play counts. You can sort by date added, however.
+I usually know what I've just added to a library, and what songs I've been playing the most. You can sort by date added, however.
