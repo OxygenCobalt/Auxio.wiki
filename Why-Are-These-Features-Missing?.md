@@ -13,8 +13,9 @@ Lyrics, while a popular feature, will never be implemented for the following rea
 1. LRC files cannot be read due to "Scoped Storage" security restrictions put in place after Android 10. Thus, I would be forced to implement alternative lyrics sources, such as:
     - Deriving it from the file metadata itself, such as through the `SYLT` ID3v2 frame and some made up Vorbis Comment specification. This is extremely clunky and will not work for most libraries.
     - Fetching it from an external source. This violates the "No Internet Connectivity" promise I have made regarding this app.
-2. Implementing lyrics in the user interface is extremely difficult. Not only does it have to be crammed into an (already quite full) "Now Playing" user interface, it also must remain synchronized with playback, be easily accessible, and not overload the app's performance to the point of unusability.
-3. Most of my music is instrumental, so lyrics make no sense. If I am curious about lyrics, I can simply research them and then memorize them through enough listens.
+2. Modeling lyrics is extremely difficult, as lyrics would have to be loaded on-the-fly and kept in-sync with the internal player. This would likely cause a variety of hard-to-fix issues.
+3. Implementing lyrics in the user interface is extremely difficult. Not only does it have to be crammed into an (already quite full) "Now Playing" user interface, it also must be easily accessible and not overload the app's performance to the point of unusability.
+4. Most of my music is instrumental, so lyrics don't really apply. If I am curious about lyrics, I tend to research them and then memorize them through enough listens.
 
 #### Tag Editor
 
