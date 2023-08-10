@@ -44,7 +44,7 @@ Again, the needs of an Equalizer and the needs of Auxio are too different to com
 
 #### Sleep Timer
 
-I don't listen to music when I go to sleep, I listen to [Noice](https://github.com/trynoice/android-app).
+I don't really like listening to music when I go to sleep, as it's usually too active to allow me to relax. I find the nature sounds provided by apps like [Noice](https://github.com/trynoice/android-app) to be much nicer.
 
 #### Playback speed
 
