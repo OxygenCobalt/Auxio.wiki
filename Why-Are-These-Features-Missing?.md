@@ -35,6 +35,14 @@ Similarly to the Tag Editor, this is not implemented due to the needs of a folde
 
 Ever since Android 10 trying to do something as basic as delete a file has grown so exponentially complicated and bug-filled that it's more or less impossible to implement in a sane manner. I'd recommend using a file manager like [Material Files](https://github.com/zhanghai/materialfiles).
 
+#### Playback themes
+
+This isn't added because it's a potential slippery slope. Adding a toggle between two styles results in someone asking for a third, and then a fourth, and then a fifth, and so on. Eventually I would end up with my attention split across 10 radically different UI styles that all don't work well. Instead, I keep my attention focused on making one playback layout as good as possible, resulting in a much better UX overall.
+
+#### More Widgets & Widget Themes
+
+This is for the same reason as alternative playback layouts. As a single developer, it's better to hone in on a single widget layout & theme than split my attention across 10 widgets or countless subtle widget options. Given the convergence of widget styles on Android 12+ in particular, I further restrict the theming to make sure the widget adequately blends in with the rest of the system UI.
+
 #### "For You" page
 
 Algorithmic recommendations can be neat, but I am also not a tech company with a whole team of AI researchers. Most "For You" pages implemented in FOSS music players simply fake the recommendations through a random number generator. This is absolutely absurd and nothing but a useless screen you skip past to get to the music library you actually want.
