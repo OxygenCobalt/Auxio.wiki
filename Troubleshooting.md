@@ -69,4 +69,4 @@ This is supported by Auxio, but only by going to `Settings -> Content -> Album c
 
 #### Auxio is not showing the cover art of my music
 
-This is probably caused by your cover art database being broken by your OEM manufacturer. Going to `Settings -> Content -> Album covers` and setting it to "High quality" instead of "Fast" should also fix this issue
+This is probably caused by your cover art database being broken by your OEM manufacturer. Going to `Settings -> Content -> Album covers` and setting it to "High quality" instead of "Fast" should also fix this issue.
