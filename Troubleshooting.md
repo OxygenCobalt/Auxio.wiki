@@ -55,10 +55,6 @@ Android's media extractor (which Auxio currently relies on) does not have good s
 
 This implies some kind of encoding issue in your files. Please [create an issue](https://github.com/OxygenCobalt/Auxio/issues) and attach a sample file if possible.
 
-#### Incorrect cover art being shown
-
-By default, Auxio relies on the android cover art database, which does not support certain formats and cover art configurations. To ensure that this is not a bug with the OS, go to `Settings -> Content` and set `Album covers` to "High quality". **This will not fix the issue if you used directory-based cover art. That is tracked [here](https://github.com/OxygenCobalt/Auxio/issues/104).**
-
 #### Cannot select folders like "Downloads" in "Music directories"
 
 This is a restriction made by the android file picker from Android 11 onwards. There is no way to work around this while maintaining compatibility with "scoped storage" restrictions.
@@ -69,4 +65,4 @@ Extremely large album covers (3000x3000 pixels) often cause OOM errors that caus
 
 #### I have several images in my audio files, but Auxio is not showing the image I marked as "Cover art"
 
-This is supported by Auxio, but only by going into `Settings -> Content -> Album covers` and setting it to "Quality" instead of "Fast". Normally, Auxio relies on the faster and less memory-intensive cover art cache provided by the android OS. However, this cache is populated with only the first image that android sees for a particular music file, which may not be cover art if you have several images in your tags. This behavior may be changed in the future once Auxio can create it's own cache of cover art, tracked [here](https://github.com/OxygenCobalt/Auxio/issues/327).
+This is supported by Auxio, but only by going into `Settings -> Content -> Album covers` and setting it to "High quality" instead of "Fast". Normally, Auxio relies on the faster and less memory-intensive cover art cache provided by the android OS. However, this cache is populated with only the first image that android sees for a particular music file, which may not be cover art if you have several images in your tags. This behavior may be changed in the future once Auxio can create it's own cache of cover art, tracked [here](https://github.com/OxygenCobalt/Auxio/issues/327).
