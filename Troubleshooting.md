@@ -66,3 +66,7 @@ This is a restriction made by the android file picker from Android 11 onwards. T
 #### Auxio isn't extracting any tags from my files, even though they are present
 
 Extremely large album covers (3000x3000 pixels) often cause OOM errors that cause all metadata parsers that Auxio relies on to fail. It's highly recommended to not exceed more than 1500x1500 album cover sizes to prevent this. 
+
+#### I have several images in my audio files, but Auxio is not showing the image I marked as "Cover art"
+
+This is supported by Auxio, but only by going into Settings -> Album Covers and setting it to "Quality". Normally Auxio relies on the faster and less memory-intensive cover art cache provided by the android OS. However, this cache is populated with only the first image that android sees for a particular music file, which may not be cover art if you have several images in your tags. This behavior may be changed in the future once Auxio can create it's own cache of cover art, tracked [here](https://github.com/OxygenCobalt/Auxio/issues/327).
