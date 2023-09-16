@@ -65,4 +65,8 @@ Extremely large album covers (3000x3000 pixels) often cause OOM errors that caus
 
 #### I have several images in my audio files, but Auxio is not showing the image I marked as "Cover art"
 
-This is supported by Auxio, but only by going into `Settings -> Content -> Album covers` and setting it to "High quality" instead of "Fast". Normally, Auxio relies on the faster and less memory-intensive cover art cache provided by the android OS. However, this cache is populated with only the first image that android sees for a particular music file, which may not be cover art if you have several images in your tags. This behavior may be changed in the future once Auxio can create it's own cache of cover art, tracked [here](https://github.com/OxygenCobalt/Auxio/issues/327).
+This is supported by Auxio, but only by going to `Settings -> Content -> Album covers` and setting it to "High quality" instead of "Fast". Normally, Auxio relies on the faster and less memory-intensive cover art cache provided by the android OS. However, this cache is populated with only the first image that android sees for a particular music file, which may not be cover art if you have several images in your tags. This behavior may be changed in the future once Auxio can create it's own cache of cover art, tracked [here](https://github.com/OxygenCobalt/Auxio/issues/327).
+
+#### Auxio is not showing the cover art of my music
+
+This is probably caused by your cover art database being broken by your OEM manufacturer. Going to `Settings -> Content -> Album covers` and setting it to "High quality" instead of "Fast" should also fix this issue
