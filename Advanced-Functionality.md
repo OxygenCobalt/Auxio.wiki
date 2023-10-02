@@ -2,7 +2,7 @@ This page goes into detail about Auxio's more advanced functionality, especially
 
 ## Albums
 
-Albums are grouped from songs that share the same [MusicBrainz Release Group ID](https://musicbrainz.org/doc/MusicBrainz_Identifier), or the same lowercase album name. The album instance itself will inherit one of the release types from it's constituent songs, and the earliest date from the constituent songs.
+Albums are grouped from songs that share the same [MusicBrainz Release Group ID](https://musicbrainz.org/doc/MusicBrainz_Identifier), or the same lowercase album name. Albums will be split if the artists of the songs differ. The album instance itself will inherit one of the release types from it's constituent songs, and the earliest date from the constituent songs.
 
 ## Artists
 
