@@ -2,6 +2,14 @@ This page serves as a way to troubleshoot common issues with Auxio. If your issu
 
 ## Audio problems
 
+#### Auxio does not show up in Android Auto
+
+Due to Google's limitations, Android Auto feature requires enabling "Unknown sources" in the Android Auto settings. Expect this to be fixed once the app is published on the Play Store.
+
+Read [this](https://developer.android.com/training/cars/testing#unknown-sources) for more instructions.
+
+(Written by @alexceltare2)
+
 #### Playback seems distorted on high-bitrate files
 
 ExoPlayer does more audio processing than other media frameworks, which can result in the player being bogged down by files that have a bit-rate of 5MB+. There is no fix for this other than reducing the bitrate of the file for now. Progress on partially alleviating the issue can be followed [here](https://github.com/OxygenCobalt/Auxio/issues/174).
