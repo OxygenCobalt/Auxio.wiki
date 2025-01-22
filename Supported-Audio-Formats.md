@@ -24,6 +24,7 @@ This page provides the current state of audio format support in Auxio.
 - `TXXX:replaygain_*_gain`: ID3v2 ReplayGain adjustments, formatted as `(+/-) (Decibel Adjustment) dB`.
 - `replaygain_*_gain`: Vorbis ReplayGain comments, formatted as `(+/-) (Decibel Adjustment) dB`.
 - `----:replaygain_*_gain`: MP4 ReplayGain atoms, formatted as `(+/-) (Decibel Adjustment) dB`.
-- `r128_*_gain`: Vorbis (OPUS-specific) R128 comments,  ReplayGain tags formatted as `(+/-) (Decibel Adjustment x 256) dB`.
+- `r128_*_gain`: Relative OPUS-specific R128 gain,  ReplayGain tags formatted as `(+/-) (Decibel Adjustment x 256) dB`.
+    - Note that OPUS files also have a "header gain" within their format that is also applied, in which the R128 tags are applied on top of.
 
 It is highly recommended to use [rsgain](https://github.com/complexlogic/rsgain) to tag ReplayGain information, as Auxio's ReplayGain functionality intends to conform with that tool as close as possible.
