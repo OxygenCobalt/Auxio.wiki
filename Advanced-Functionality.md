@@ -2,7 +2,16 @@ This page goes into detail about Auxio's more advanced functionality, especially
 
 ## Albums
 
-Albums are grouped from songs that share the same [MusicBrainz Release Group ID](https://musicbrainz.org/doc/MusicBrainz_Identifier), or the same lowercase album name. Albums will be split if the artists of the songs differ in any capacity. The album instance itself will inherit one of the release types from it's constituent songs, and the earliest date from the constituent songs.
+Albums are grouped in a progressively refined manner:
+- First, albums are collated by their lowercase name.
+- If the grouping is 100% tagged with [MusicBrainz Release Group ID](https://musicbrainz.org/doc/MusicBrainz_Identifier), the songs will be secondarily grouped by this.
+    - If the albums are not fully tagged with a MBID, this will not occur. This prevents incorrect album splitting on inconsistently tagged libraries.
+
+The album's metadata is based off whatever is the most "prominent" set of metadata is used. For example, in a 10 song album where:
+- 6 songs are tagged "Album A" and "Artist A"
+- 4 songs are tagged "album a" and "Artist B"
+
+The album's final metadata will be "Album A" and "Artist A". Intelligently inferring artists using the whole album group is being considered.
 
 ## Artists
 
