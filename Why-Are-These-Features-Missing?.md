@@ -28,10 +28,6 @@ Not only do I not get any use from scrobbling, last.fm is a non-free network ser
 
 Similarly to the Tag Editor, this is not implemented due to the needs of a folder-based music player and tag-based music player largely being opposed to each other. Auxio has always been built as a tag-based music player with a very strict metadata support in order to create a good user experience. Meanwhile, folder-based music players are far more liberal with how music is organized, with an increased amount of edge cases to handle and a much different user interface. If I were to support both of these models, it would simply result in an inadequate experience for both.
 
-#### Song deletion
-
-Ever since Android 10 trying to do something as basic as delete a file has grown so exponentially complicated and bug-filled that it's more or less impossible to implement in a sane manner. I'd recommend using a file manager like [Material Files](https://github.com/zhanghai/materialfiles).
-
 #### Playback themes
 
 This isn't added because it's a potential slippery slope. Adding a toggle between two styles results in someone asking for a third, and then a fourth, and then a fifth, and so on. Eventually I would end up with my attention split across 10 radically different UI styles that all don't work well. Instead, I keep my attention focused on making one playback layout as good as possible, resulting in a much better UX overall. This does not rule out customizing parts of the playback view, but even those are kept limited for the reasons outlined prior.
