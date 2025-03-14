@@ -39,15 +39,15 @@ On the other hand, tags created with kid3, beets, Picard, or anything else are a
 
 I get that this is annoying, but seriously, I would recommend simply tagging your files. It's so easy nowadays, just add your files to an autotagger like MusicBrainz Picard and it will literally just do all the work for you. There are even Android apps like Automatag that will also do similar autotagging. I simply do not have the bandwidth to handle anything beyond this.
 
-## Playback themes
-
-This isn't added because it's a potential slippery slope. Adding a toggle between two styles results in someone asking for a third, and then a fourth, and then a fifth, and so on. Eventually I would end up with my attention split across 10 radically different UI styles that all don't work well. Instead, I keep my attention focused on making one playback layout as good as possible, resulting in a much better UX overall. This does not rule out customizing parts of the playback view, but even those are kept limited for the reasons outlined prior.
-
 ## Tag Editor
 
 Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. In line with this, I've thought about making a kind of companion tag editor app to Auxio, but I haven't found much motivation for such given that desktop tag editors work just fine, not to mention the dismal state of editing the filesystem on modern android.
 
 I would personally recommend [Beets](https://beets.io/), [Picard](https://picard.musicbrainz.org/), [kid3](https://kid3.kde.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/) for editing tags. There's also [Automatag](http://automatag.com/) if you have to edit tags on your phone.
+
+## Playback themes
+
+This isn't added because it's a potential slippery slope. Adding a toggle between two styles results in someone asking for a third, and then a fourth, and then a fifth, and so on. Eventually I would end up with my attention split across 10 radically different UI styles that all don't work well. Instead, I keep my attention focused on making one playback layout as good as possible, resulting in a much better UX overall. This does not rule out customizing parts of the playback view, but even those are kept limited for the reasons outlined prior.
 
 ## Last.fm scrobbling / Internet metadata
 
