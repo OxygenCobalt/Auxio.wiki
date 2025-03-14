@@ -26,7 +26,21 @@ Not only do I not get any use from scrobbling, last.fm is a non-free network ser
 
 #### Folder View / Path name options
 
-Similarly to the Tag Editor, this is not implemented due to the needs of a folder-based music player and tag-based music player largely being opposed to each other. Auxio has always been built as a tag-based music player with a very strict metadata support in order to create a good user experience. Meanwhile, folder-based music players are far more liberal with how music is organized, with an increased amount of edge cases to handle and a much different user interface. If I were to support both of these models, it would simply result in an inadequate experience for both.
+From #848:
+
+All a folder structure does is encode music metadata informally. As a result, every single folder-based library is a snowflake, with their own user-defined format. It could be Artist/Album/Songs, or perhaps it's Album/Discs/Songs, or Genre/Songs, or just a plain pile of songs. Song file names themselves are a fractal of different formats, anything from `Artist_Album_Song.mp4` to `Disc.Track.ogg`.
+
+So, let's say I just go for it. I bolt on a generic file manager onto the app, which takes away time from other functionality and creates an additional maintenance burden given that a file tree would need an entirely different UI flow compared to the rest of the app. Since I will never use the folder view, this functionality will progressively rot and break over time since I will not be able to reasonably test it in daily use.
+
+As time goes on, I'll start getting more feature requests for "small tweaks" to accomodate the endless library shapes. Perhaps "please turn these file names into track/disc numbers" or "merge these artist folders together" or "I want these folders to play as a whole group". Now I either have to deal with a limited folder view or heap on additional complexity in my music loader to deal with these edge cases. More issues, more bugs, more edge cases, more unmaintainablility. Folder based libraries are incompatible with a tag-based music player.
+
+This also does not include what could happen in the future. It's already a nightmare enumerating file trees with the current storage APIs, and Android could very well force me into a new system offering only a flat list of files. Google is moving away from the file system as a usable folder-based structure, and so this feature will continue to rot.
+
+This is intrinsically why I do not add a folder view. It simply does not work with a tag based music player UI. It is a completely different specification.
+
+On the other hand, tags created with kid3, beets, Picard, or anything else are a standardized format I can reasonably work with. The space of configurations are a lot smaller, and the amount of configuration complexity is signifigantly reduced. It's structure agnostic to the actual filesystem I am using. It's maintainable since I use tags myself. This is why I focus on this.
+
+I get that this is annoying, but seriously, I would recommend simply tagging your files. It's so easy nowadays, just add your files to an autotagger like MusicBrainz Picard and it will literally just do all the work for you. There are even Android apps like Automatag that will also do similar autotagging. I simply do not have the bandwidth to handle anything beyond this.
 
 #### Playback themes
 
