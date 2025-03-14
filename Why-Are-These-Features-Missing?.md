@@ -1,32 +1,29 @@
 One of the reasons I built Auxio was out of frustration with other FOSS android music players, which had too many features, frustrating UI/UX flaws, or both. Thus, I ([OxygenCobalt](https://github.com/OxygenCobalt)) am incredibly apprehensive towards certain functionality that I consider to be far too detrimental to the app experience to be implemented.
 
 As a result, I only tend to work on features that:
-1. Benefit *everyone's* use, including myself.
-2. Are in line with Auxio's purpose as a **music player**.
-3. Will not be an unstable technical nightmare if implemented.
+1. Benefit *everyone's* use, including myself. This allows me to make sure the features remain working and usable long-term. 
+2. Are in line with Auxio's purpose as a **music player**. This avoids scope creep and unmaintainable complexity.
+3. Will not be an unstable technical nightmare if implemented. This improves the app's longevity.
 
 The following is a list of some of the most commonly requested features that will not be implemented. A full list can be found [here](https://github.com/OxygenCobalt/Auxio/issues?q=label%3Awontadd-technical%2Cwontadd-out-of-scope+).
 
-#### Lyrics
+### Lyrics
 
-Lyrics, while a popular feature, will never be implemented for the following reasons:
-1. Modeling lyrics is extremely difficult, as lyrics would have to be loaded on-the-fly and kept in-sync with the internal player. This would likely cause a variety of hard-to-fix issues.
-2. Implementing lyrics in the user interface is extremely difficult. Not only does it have to be crammed into an (already quite full) "Now Playing" user interface, it also must be easily accessible and not overload the app's performance to the point of unusability.
-3. Most of my music is instrumental, so lyrics don't really apply. If I am curious about lyrics, I tend to research them and then memorize them through enough listens.
+Adapted from [#19](https://github.com/OxygenCobalt/Auxio/issues/19#issuecomment-2156314920):
 
-#### Tag Editor
+Lyrics require severe technical complexity, far too much to maintain myself given that I will not use it. For example:
 
-Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. In line with this, I've thought about making a kind of companion tag editor app to Auxio, but I haven't found much motivation for such given that desktop tag editors work just fine, not to mention the dismal state of editing the filesystem on modern android.
+- How do you switch between the lyric and playback views? Can't but a button anywhere without obscuring something (like the cover), violating design specifications (3+ buttons on the toolbar). Hiding behind a gesture wouldn't work, and trying to haphazardly cram it next to the shuffle button or shove it in the queue bar also don't really work. This has to be done right, otherwise it's clunky and unusable UX.
+Does it scroll properly? What happens when you rotate the device? What happens when the bottom sheet needs to restore it's state? What about the queue? Is it jittery? Does it stop syncing the moment you even slightly poke it? Do you have to add another toggle to switch from sync or unsync?
+- How are you getting the lyrics? Lyrics come from crazy sources, much of them non-free, and in formats that are nearly impossible to reconcile. Unsync/sync lyrics tags, LRC files, proprietary timestamp formats, rapid-fire timestamps, raw file embeddings inside the file, and so on.
+- How does the code actually integrate? Is it in a service? Is it extending ExoPlayer? How should it slot in next to PlaybackStateManager and ExoPlaybackStateHolder and PlaybackViewModel and MediaSessionServiceFragment? How does it handle asynchronously loading tasks? How does it slot in with music loading? Are you caching lyric tags? This is only a fraction of what needs to be considered large-scale.
+- How are you synchronizing live lyrics? It has to be exact timing, the position on the seekbar is updated not as often as you think. That means you need to interface and extend ExoPlayer. You also have to make sure all of the state is properly hoisted upwards so that the UI reflects it and wont break if you rotate, navigate, swipe the bottom sheet, scroll around, click on other components, open it after a warm start, restart the app, if a playback state restore fails, etc.
 
-I would personally recommend [Beets](https://beets.io/), [Picard](https://picard.musicbrainz.org/), [kid3](https://kid3.kde.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/) for editing tags. There's also [Automatag](http://automatag.com/) if you have to edit tags on your phone.
-
-#### Last.fm scrobbling / Internet metadata
-
-Not only do I not get any use from scrobbling, last.fm is a non-free network service that I do not want this app to connect to in the first place. In general, I don't want to implement any connectivity features unless Auxio becomes a music streaming client, which is unlikely as it stands.
+Yes, Lyrics are that complicated. And I won't use it personally, so it will just rot over time and break more and more. Clunky and broken huge-scope features like lyrics tend to kill open-source music players. I have enough to deal with as-is.
 
 #### Folder View / Path name options
 
-From #848:
+From [#848](https://github.com/OxygenCobalt/Auxio/issues/848#issuecomment-2725068385):
 
 All a folder structure does is encode music metadata informally. As a result, every single folder-based library is a snowflake, with their own user-defined format. It could be Artist/Album/Songs, or perhaps it's Album/Discs/Songs, or Genre/Songs, or just a plain pile of songs. Song file names themselves are a fractal of different formats, anything from `Artist_Album_Song.mp4` to `Disc.Track.ogg`.
 
@@ -45,6 +42,16 @@ I get that this is annoying, but seriously, I would recommend simply tagging you
 #### Playback themes
 
 This isn't added because it's a potential slippery slope. Adding a toggle between two styles results in someone asking for a third, and then a fourth, and then a fifth, and so on. Eventually I would end up with my attention split across 10 radically different UI styles that all don't work well. Instead, I keep my attention focused on making one playback layout as good as possible, resulting in a much better UX overall. This does not rule out customizing parts of the playback view, but even those are kept limited for the reasons outlined prior.
+
+#### Tag Editor
+
+Programs should do one thing and do it well. A Tag Editor is an adjacent, yet much different program than a music player. Trying to graft on a Tag Editor to Auxio would simply take away time to focus on music playback and not even result in a good tag editor. In line with this, I've thought about making a kind of companion tag editor app to Auxio, but I haven't found much motivation for such given that desktop tag editors work just fine, not to mention the dismal state of editing the filesystem on modern android.
+
+I would personally recommend [Beets](https://beets.io/), [Picard](https://picard.musicbrainz.org/), [kid3](https://kid3.kde.org/), or [Ex Falso](https://quodlibet.readthedocs.io/en/latest/) for editing tags. There's also [Automatag](http://automatag.com/) if you have to edit tags on your phone.
+
+#### Last.fm scrobbling / Internet metadata
+
+Not only do I not get any use from scrobbling, last.fm is a non-free network service that I do not want this app to connect to in the first place. In general, I don't want to implement any connectivity features unless Auxio becomes a music streaming client, which is unlikely as it stands.
 
 #### More Widgets & Widget Themes
 
