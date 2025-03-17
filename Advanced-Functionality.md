@@ -1,6 +1,6 @@
 This page goes into detail about Auxio's more advanced functionality, especially regarding metadata.
 
-# How does Auxio build your music library?
+# How Auxio Builds Your Music Library
 
 After extracting your library's tags, Auxio's music loader uses a graph-based system to associate your songs into albums, artists, and genres. "Graphs" are just webs of information and their relationships. For example, this is the graph if we were working with the song Flume by Bon Iver.
 
@@ -65,7 +65,7 @@ There are a few notable edge cases with the artist system:
 - The album [Orchestra of Bubbles](https://musicbrainz.org/release/54d97e69-69cb-4d83-923b-adcb5179d2b9) by Apparat and Ellen Alien is an album primarily created through the collaboration of both artists, and with individual songs that are also collaborations. Here, both the **artist** and **album artist** tags can be set to Apparat and Ellen Allien, which will result in individual songs that are linked to both artists, part of an album that is also linked to both artists.
 - The compilation [XL Recordings: Pay Close Attention](https://musicbrainz.org/release-group/4e8684ee-a010-4976-9949-7c5e0bb99ffd) has works from a variety of artists in them, without any one artist that has contributed to the whole compilation. Here, each song can set their **artist** tags to the artists that are specifically credited to it while setting the **album artist** to "Various Artists". This will result in individual songs credited to their respective artists, part of an album that is not credited to every artist, but rather a single "Various Artists" entry.
 
-# Advanced Tags
+# Advanced Tags Auxio Supports
 
 ## Multi-value Tags
 
@@ -131,7 +131,7 @@ The way a Release Type field should be formatted is somewhat complicated and spe
 - `album, live` - Live album
 - `single, remix` - Remix single
 
-## Tag Use when Searching
+## Tag Use When Searching
 
 Auxio's search functionality is designed to be somewhat "fuzzier" than other implementations, matching multiple types of information with the given query. Currently, the information Auxio checks is as follows:
 - The *normalized* name of an item. This changes any international characters into a latinized counterpart. This allows one to search for an item without having to specifically type in a particular character (ex. "Sigur Ros" matching with "Sigur Rós")
