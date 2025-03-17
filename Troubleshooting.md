@@ -58,10 +58,6 @@ This is likely caused by incorrect artist tagging. When grouping albums from son
 
 This occurs if you only partially tag your library with MusicBrainz Artist IDs. Auxio considers Artists with MusicBrainz IDs and Artists without MusicBrainz IDs to be different, so doing such will result in two artist entries instead of one. This can be resolved by either completely using or completely removing MusicBrainz IDs in your library.
 
-#### Bit-rate of "32 kbps" on variable-bitrate MP3 files
-
-Android's media extractor (which Auxio currently relies on) does not have good support for extracting bitrate from VBR MP3 files. Future ExoPlayer patches may partially alleviate this, which is being partially tracked [here](https://github.com/OxygenCobalt/Auxio/issues/322).
-
 #### Unexpected Chinese/Japenese/Korean Characters appearing in song titles
 
 This implies some kind of encoding issue in your files. Please [create an issue](https://github.com/OxygenCobalt/Auxio/issues) and attach a sample file if possible.
