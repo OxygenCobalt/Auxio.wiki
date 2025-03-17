@@ -1,19 +1,42 @@
 This page goes into detail about Auxio's more advanced functionality, especially regarding metadata.
 
-## Albums
+# How does Auxio build your music library?
 
-Albums are grouped in a progressively refined manner:
-- First, albums are collated by their lowercase name.
-- If the grouping is 100% tagged with [MusicBrainz Release Group ID](https://musicbrainz.org/doc/MusicBrainz_Identifier), the songs will be secondarily grouped by this.
-    - If the albums are not fully tagged with a MBID, this will not occur. This prevents incorrect album splitting on inconsistently tagged libraries.
+After extracting your library's tags, Auxio's music loader uses a graph-based system to associate your songs into albums, artists, and genres. "Graphs" are just webs of information and their relationships. For example, this is the graph if we were working with the song Flume by Bon Iver.
 
-The album's metadata is based off whatever is the most "prominent" set of metadata is used. For example, in a 10 song album where:
-- 6 songs are tagged "Album A" and "Artist A"
-- 4 songs are tagged "album a" and "Artist B"
+<img src="https://github.com/user-attachments/assets/e85d3b68-ce86-47b0-bc71-3a25a92a3405" width=400></img>
 
-The album's final metadata will be "Album A" and "Artist A". Intelligently inferring artists using the whole album group is being considered.
+Your music library in Auxio is in the end stored like this, a simple web of information.
 
-## Artists
+Of course, things are nowhere near as simple as this. Music libraries are snowflakes, and there is no guarantee that we will have consistent information to assemble a graph from. So, Auxio does a multi-stage approach to assemble a good-enough music graph.
+
+First, Auxio just plots out all of your tags across the music library. Using a more complicated version of the Bon Iver library, except there are some inconsistency in tag casing (which is quite common). Naively grouping will wind up with an unusable music graph:
+
+<img src="https://github.com/user-attachments/assets/c0826c66-0a61-4c9f-8d62-1bc906dccae5" width=600></img>
+
+To fix this, Auxio starts clustering the myriad of albums/artists/genres by their case-insensitive name, which is basically the broadest possible clustering you can make that won't turn the graph into unusable mush.
+
+<img src="https://github.com/user-attachments/assets/474b3b30-d3eb-4bc8-b785-34eb0dbd9a3f" width=600></img>
+
+From here, Auxio will do additional work attempting to split clusters into more fine-grained groupings using the tags it has. For the sake of simplicity, this isn't done in our graph example. However, if we had maybe a different artist also called "Bon Iver", and both artists were fully tagged with information that indicated their distinction (such as a [MusicBrainz ID](https://musicbrainz.org/doc/MusicBrainz_Identifier)), Auxio would break apart it's initial cluster into two clusters for each artist.
+
+Finally, Auxio will take the clusters it's created and collapse them into simple Genres/Artists/Albums, using whatever metadata it saw the most in the library. In the case of our example, the weirdly-cased tags are the minority in the library, so the simplified graph becomes this:
+
+<img src="https://github.com/user-attachments/assets/f81adea7-b4e1-4ce6-9f63-f211b5d2b70a" width=600></img>
+
+Yay! We have a correct music library even when the tags are weird! Even if there are more advanced tags, such as multi-value tags, MusicBrainz IDs, and so on, this is still the core flow used.
+
+Below are the attributes that albums/artists/genres are progressively split on. The lower down in the list, the lesser priority it has.
+
+|Album|Artist|Genre|
+|-----|-----|----|
+|Lowercase Name|Lowercase Name|Lowercase Name|
+|[MusicBrainz Release Group ID](https://musicbrainz.org/doc/MusicBrainz_Identifier)*|[MusicBrainz Artist ID](https://musicbrainz.org/doc/MusicBrainz_Identifier)*|N/A|
+|Album Artists*|N/A|N/A|
+
+\* These are only used if the cluster is fully tagged with them. They will be ignored otherwise.
+
+# Auxio's Artist Model
 
 Auxio's artist system differs from other music players. Vaguely inspired by Spotify, it attempts to unify album artist and artist information into a single list, instead of two disjoint lists for artists and album artists. The following is a simplified explanation of how Auxio attempts to achieve such. If you want more technical information, you can read the [original multi-artist thread](https://github.com/OxygenCobalt/Auxio/issues/195) where the system was formulated.
 
@@ -27,7 +50,7 @@ Note that in ID3v2, Auxio will prioritizes non-standard tags like `ARTISTS` over
 
 ### Arrangement
 
-In the grouping process, Songs and Albums are simultaneously grouped into artist instances, without any differentiation on *where* the artist information was retrieved from. For example, one Song might have gotten artist information from the **artist** tag, while another Song might have gotten it's artist information from the **album artist** tag. Artist information is compared on the basis of it's [MusicBrainz ID](https://musicbrainz.org/doc/MusicBrainz_Identifier) first, and then it's lowercase name.
+In the grouping process, Songs and Albums are simultaneously grouped into artist instances, without any differentiation on *where* the artist information was retrieved from. For example, one Album might have gotten artist information from the **artist** tag, while another Album might have gotten it's artist information from the **album artist** tag.
 
 ### Edge cases
 
@@ -42,9 +65,7 @@ There are a few notable edge cases with the artist system:
 - The album [Orchestra of Bubbles](https://musicbrainz.org/release/54d97e69-69cb-4d83-923b-adcb5179d2b9) by Apparat and Ellen Alien is an album primarily created through the collaboration of both artists, and with individual songs that are also collaborations. Here, both the **artist** and **album artist** tags can be set to Apparat and Ellen Allien, which will result in individual songs that are linked to both artists, part of an album that is also linked to both artists.
 - The compilation [XL Recordings: Pay Close Attention](https://musicbrainz.org/release-group/4e8684ee-a010-4976-9949-7c5e0bb99ffd) has works from a variety of artists in them, without any one artist that has contributed to the whole compilation. Here, each song can set their **artist** tags to the artists that are specifically credited to it while setting the **album artist** to "Various Artists". This will result in individual songs credited to their respective artists, part of an album that is not credited to every artist, but rather a single "Various Artists" entry.
 
-## Genres
-
-Genres are grouped from songs with the same lowercase genre names. Since multiple genres are allowed in Auxio, one song can be linked to several genres at once. Numeric genres are converted in accordance with the [ID3v2.3 specification](https://id3.org/id3v2.3.0#TCON), which accepts numeric values like `93` but also more complicated values. The current numeric genre mapping can be seen [here](https://github.com/OxygenCobalt/Auxio/blob/195ea074caaec80f1a79b01b1efba7557ccccf88/app/src/main/java/org/oxycblt/auxio/music/extractor/ParsingUtil.kt#L248).
+# Advanced Tags
 
 ## Multi-value Tags
 
@@ -77,6 +98,10 @@ These are non-standard dates where the year value is deliberately overloaded to 
 #### Original Dates
 These are dates that signify when the original work was created in the context of a remix or cover. These are always preferred over other types of dates, as they tend to provide more accurate information. The structure of these tags are either Basic Dates or Timestamp Dates spending on the metadata format.
 
+## Numeric Genres
+
+Numeric genres are converted in accordance with the [ID3v2.3 specification](https://id3.org/id3v2.3.0#TCON), which accepts numeric values like `93` but also more complicated values, such as `Blues(1)RX`. The current numeric genre mapping can be seen [here](https://github.com/OxygenCobalt/Auxio/blob/195ea074caaec80f1a79b01b1efba7557ccccf88/app/src/main/java/org/oxycblt/auxio/music/extractor/ParsingUtil.kt#L248).
+
 ## Track & Disc Numbers
 
 Auxio accepts standalone track/disc numbers, numbers with totals, and disc numbers with subtitles. Note that Auxio will ignore track & disc numbers that are zero **unless** there is a non-zero total value. This allows intentional tagging of zero values, if desired.
@@ -106,7 +131,7 @@ The way a Release Type field should be formatted is somewhat complicated and spe
 - `album, live` - Live album
 - `single, remix` - Remix single
 
-## Search
+## Tag Use when Searching
 
 Auxio's search functionality is designed to be somewhat "fuzzier" than other implementations, matching multiple types of information with the given query. Currently, the information Auxio checks is as follows:
 - The *normalized* name of an item. This changes any international characters into a latinized counterpart. This allows one to search for an item without having to specifically type in a particular character (ex. "Sigur Ros" matching with "Sigur Rós")
