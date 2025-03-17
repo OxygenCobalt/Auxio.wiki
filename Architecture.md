@@ -1,1 +1,8 @@
-The architecture document is currently under construction due to a large amount of architectural changes occurring in 3.0.0 that more or less obsoleted the prior document. In the mean time, one can look at the code documentation in order to have an idea of the app architecture.
+Auxio is undergoing a lot of technical upheaval to more make it's architecture more understandable.
+
+For now, a brief overview of the app would be something like:
+
+`app` contains the UI, background service, and playback system.
+`musikr` specifically contains the music loader. I hope to stabilize a workable API for it's functionality soon.
+
+Several new modules will be added as the modularization effort continues. From there, I can start trying to stabilize a more comprehensive architecture document.
