@@ -1,6 +1,6 @@
 This page serves as a way to troubleshoot common issues with Auxio. If your issue does not fit into a category, please file an [issue](https://github.com/OxygenCobalt/Auxio/issues).
 
-## Audio problems
+# Audio problems
 
 #### Auxio does not show up in Android Auto
 
@@ -22,7 +22,7 @@ ExoPlayer downsamples all audio streams to 16-bit PCM by default, including high
 
 This is intentional behavior to prevent unexpected events during library changes, such as sudden skipping, popping, or playback failing entirely.
 
-## Music problems
+# Music problems
 
 #### Music is missing from the library
 
@@ -31,6 +31,16 @@ This used to be an issue pre-v4.0.0, but I believe the new music loader based of
 #### Slow music loading
 
 Metadata extraction on Android can be extremely slow, primarily due to the in-efficiency of opening files. This makes certain music loads (Especially when the app is first installed) take exceedingly long, especially for libraries of 10k+ songs. Due to caching functionality however, subsequent loads should be somewhat faster.
+
+#### Auxio shows low-quality cover art
+
+By default, Auxio compresses and re-encodes cover art to save space. You might want to configure Settings -> Content -> Album covers to "High quality" for a better-looking cover art, or "As is" if you just want Auxio to use the cover art as-is. This is not the default due to instability that could be caused by large cover art or unexpected cover image formats.
+
+#### Auxio's is taking up a lot of space
+
+In release builds, this is likely due to the cover art storage. Reconfigure Settings -> Content -> Album covers to a lower-quality setting like "Save space" or "Balanced" to reduce the size of the cover art.
+
+In debug builds, this might be LeakCanary's heap dumps. You can ignore those, they don't show up in release.
 
 #### Auxio "forgets" playlists/playback state when the library updates
 
@@ -56,18 +66,14 @@ Android's media extractor (which Auxio currently relies on) does not have good s
 
 This implies some kind of encoding issue in your files. Please [create an issue](https://github.com/OxygenCobalt/Auxio/issues) and attach a sample file if possible.
 
-#### Cannot select folders like "Downloads" in "Music directories"
+#### Cannot select folders like "Downloads" in "Music folders"
 
 This is a restriction made by the android file picker from Android 11 onwards. There is no way to work around this while maintaining compatibility with "scoped storage" restrictions.
 
 #### Auxio isn't extracting any tags from my files, even though they are present
 
-Extremely large album covers (3000x3000 pixels) often cause OOM errors that cause all metadata parsers that Auxio relies on to fail. It's highly recommended to not exceed more than 1500x1500 album cover sizes to prevent this. 
+Extremely large album covers (3000x3000 pixels) often cause OOM errors that can trigger a cascading failure in Auxio's metadata parsers. It's highly recommended to not exceed more than 1500x1500 album cover sizes to prevent this. 
 
-#### I have several images in my audio files, but Auxio is not showing the image I marked as "Cover art"
+#### Auxio isn't showing my cover art
 
-This is supported by Auxio, but only by going to `Settings -> Content -> Album covers` and setting it to "High quality" instead of "Fast". Normally, Auxio relies on the faster and less memory-intensive cover art cache provided by the android OS. However, this cache is populated with only the first image that android sees for a particular music file, which may not be cover art if you have several images in your tags. This behavior may be changed in the future once Auxio can create it's own cache of cover art, tracked [here](https://github.com/OxygenCobalt/Auxio/issues/327).
-
-#### Auxio is not showing the cover art of my music
-
-This is probably caused by your cover art database being broken by your OEM manufacturer. Going to `Settings -> Content -> Album covers` and setting it to "High quality" instead of "Fast" should also fix this issue.
+This implies either a badly supported format or (more likely) an unsupported cover.png/cover.jpg variant. Please [create an issue](https://github.com/OxygenCobalt/Auxio/issues) so I can investigate further.
