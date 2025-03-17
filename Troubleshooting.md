@@ -26,20 +26,13 @@ This is intentional behavior to prevent unexpected events during library changes
 
 #### Music is missing from the library
 
-This can be derived from a variety of reasons.
-- Due to battery concerns, Auxio does not watch the music library for changes by default. To enable this, turn on "Automatic reloading" in settings, or select "Refresh music" in settings whenever you change your music library.
-- If your music is on an SD Card, moving the music from the SD Card onto external storage and then back to the SD Card may cause your device to recognize it.
-- You may have a `.nomedia` file that excludes your music from the library. Use a file manager to delete this, if it exists. You will need to enable the "Show hidden files" option in the file manager.
-- Rebooting the device may cause the it to scan the music library and recognize your music.
-- Try transferring your music library onto the device using USB File Transfer (MTP). If your device is not configured for this, the option can be enabled in `System -> Developer Options -> Default USB Configuration -> File Transfer / Android Auto`. `Developer Options` can be unlocked by going to `About phone -> Build number` and pressing the option several times.
-- Below Android 10, you may be able to force the device to rescan the music library. Auxio does not support this as it no longer works on new Android versions, but legacy music players like [Vinyl Music Player](https://github.com/AdrienPoupa/VinylMusicPlayer) should theoretically support it.
-- If none of these work, it's likely that your OEM manufacturer has completely broken or disabled the media database. Nothing can be done to fix this. This is exceedingly common with Samsung, Huawei, Xiaomi, and Oppo devices in particular.
+This used to be an issue pre-v4.0.0, but I believe the new music loader based off of SAF should work now. If not, please [create an issue](https://github.com/OxygenCobalt/Auxio/issues).
 
 #### Slow music loading
 
 Metadata extraction on Android can be extremely slow, primarily due to the in-efficiency of opening files. This makes certain music loads (Especially when the app is first installed) take exceedingly long, especially for libraries of 10k+ songs. Due to caching functionality however, subsequent loads should be somewhat faster.
 
-#### Auxio "forgets" music when the library updates
+#### Auxio "forgets" playlists/playback state when the library updates
 
 Auxio by default identifies music through it's metadata. If it changes, the song can no longer be identified, causing it to disappear from "persisted" data like the playback state. This can be resolved by using a more stable MusicBrainz ID. [More Info](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#musicbrainz-ids).
 
@@ -49,7 +42,7 @@ This implies that your artist tags are configured incorrectly, either through po
 
 #### Several duplicate albums with different artists
 
-This is likely caused by incorrect artist tagging. When grouping albums from songs, Auxio treats songs with the same album name, but different artist names, as belonging to different albums. If this did not occur, two albums of the same name from different artists would be treated as the same album, which is unpleasant. To fix this, you can leverage the "Album Artist" tag to create consistent artist naming for all songs in an album, while still using different artist values individually. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#albums) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#artists).
+This is likely caused by incorrect artist tagging. When grouping albums from songs, Auxio treats songs with the same album name, but different artist names, as belonging to different albums. If this did not occur, two albums of the same name from different artists would be treated as the same album, which is unpleasant. To fix this, you can leverage the "Album Artist" tag to create consistent artist naming for all songs in an album, while still using different artist values individually. More info can be found [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#albums) and [here](https://github.com/OxygenCobalt/Auxio/wiki/Advanced-Functionality#auxios-artist-model).
 
 #### Several duplicate artist entries instead of one artist entry
 
