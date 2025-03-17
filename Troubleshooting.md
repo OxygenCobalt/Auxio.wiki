@@ -32,6 +32,10 @@ This used to be an issue pre-v4.0.0, but I believe the new music loader based of
 
 Metadata extraction on Android can be extremely slow, primarily due to the in-efficiency of opening files. This makes certain music loads (Especially when the app is first installed) take exceedingly long, especially for libraries of 10k+ songs. Due to caching functionality however, subsequent loads should be somewhat faster.
 
+#### Cannot select folders like "Downloads" in "Music folders"
+
+This is a restriction made by the android file picker from Android 11 onwards. There is no way to work around this while maintaining compatibility with "scoped storage" restrictions.
+
 #### Auxio shows low-quality cover art
 
 By default, Auxio compresses and re-encodes cover art to save space. You might want to configure Settings -> Content -> Album covers to "High quality" for a better-looking cover art, or "As is" if you just want Auxio to use the cover art as-is. This is not the default due to instability that could be caused by large cover art or unexpected cover image formats.
@@ -61,10 +65,6 @@ This occurs if you only partially tag your library with MusicBrainz Artist IDs. 
 #### Unexpected Chinese/Japenese/Korean Characters appearing in song titles
 
 This implies some kind of encoding issue in your files. Please [create an issue](https://github.com/OxygenCobalt/Auxio/issues) and attach a sample file if possible.
-
-#### Cannot select folders like "Downloads" in "Music folders"
-
-This is a restriction made by the android file picker from Android 11 onwards. There is no way to work around this while maintaining compatibility with "scoped storage" restrictions.
 
 #### Auxio isn't extracting any tags from my files, even though they are present
 
