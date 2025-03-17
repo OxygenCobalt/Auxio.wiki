@@ -18,7 +18,7 @@ To fix this, Auxio starts clustering the myriad of albums/artists/genres by thei
 
 <img src="https://github.com/user-attachments/assets/474b3b30-d3eb-4bc8-b785-34eb0dbd9a3f" width=600></img>
 
-From here, Auxio will do additional work attempting to split clusters into more fine-grained groupings using the tags it has. For the sake of simplicity, this isn't done in our graph example. However, if we had maybe a different artist also called "Bon Iver", and both artists were fully tagged with information that indicated their distinction (such as a [MusicBrainz ID](https://musicbrainz.org/doc/MusicBrainz_Identifier)), Auxio would break apart it's initial cluster into two clusters for each artist.
+From here, Auxio will do additional work attempting to split clusters into more fine-grained groupings using the tags it has. For the sake of simplicity, this isn't done in our graph example. However, if we had maybe a different artist also called "Bon Iver", and both artists were fully tagged with information that indicated their distinction (such as a [MusicBrainz ID](https://musicbrainz.org/doc/MusicBrainz_Identifier)), Auxio would break apart it's initial cluster into two clusters for each Bon Iver.
 
 Finally, Auxio will take the clusters it's created and collapse them into simple Genres/Artists/Albums, using whatever metadata it saw the most in the library. In the case of our example, the weirdly-cased tags are the minority in the library, so the simplified graph becomes this:
 
