@@ -41,7 +41,7 @@ Huge-scope unstable features like these could land Auxio in the same position as
 
 This is what I mean when I say that folder based libraries are incompatible with a tag-based music player. It's an entire new dimension of complexity. I already have around 5000 lines of non-UI business logic dedicated to just managing tag-based libraries. And tags are much more limited in complexity and variation than folder libraries.
 
-I'm sorry I can't support an in-demand feature like this, but I prioritize long-term app survival over feature count. If I made Auxio open-core/closed-source and added a paywall for income stream? Yeah, I'd just go ham and add as many stuff as requested, because that would translate into tangible support for that. But that defeats the point, doesn't it? Alternatively, I keep Auxio OSS, I minimize maintenance burden at the cost of functionality, and the app survives for years.
+I'm sorry I can't support an in-demand feature like this, but I prioritize long-term app survival over feature count.
 
 ## Tag Editor
 
