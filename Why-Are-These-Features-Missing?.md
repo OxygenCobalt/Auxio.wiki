@@ -24,6 +24,7 @@ Yes, Lyrics are that complicated. And I won't use it personally, so it will just
 ## Folder View / Path name options
 
 From [#848](https://github.com/OxygenCobalt/Auxio/issues/848#issuecomment-2725068385) and [#936](https://github.com/OxygenCobalt/Auxio/issues/936):
+
 All a folder structure does is encode music metadata informally. As a result, every single folder-based library is a snowflake, with their own user-defined format. It could be Artist/Album/Songs, or perhaps it's Album/Discs/Songs, or Genre/Songs, or just a plain pile of songs. Song file names themselves are a fractal of different formats, anything from Artist_Album_Song.mp4 to Disc.Track.ogg. This more or less necessitates me to tack on an entire generic file manager to the app. I can't slip by with a partial feature that's simpler. To work for everyone, I must do everything.
 
 So, let's say I just go for it. I bolt on a generic file manager onto the app. The thing is that a generic file tree would need an entirely different UI flow compared to the rest of the app. In this case, instead of a different-screen navigation flow, I need a chip-based progressive navigation flow to make back/forth navigation easy.
